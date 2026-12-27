@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NO.002｜AI 跨入“持久推理与自演进”新纪元 · AI 深度思考日报</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    window.REPORT_META = {
+      date: "2026-12-26",
+      title: "当 AI 开始“连续思考 24 小时”并加速自我迭代：底层范式跃迁如何改写全球算力与产品账本？",
+      file: "reports/2026-12-26-AI跨入持久推理与自演进新纪元.html",
+      summary: "2026 年 12 月短短 11 天内，Anthropic 递归自改进论文、OpenAI GPT-6.3 Astra 24 小时持久推理、Google Gemini Helium 高频子代理与 Claude 5.6 常开自适应思考齐发，标志全球 AI 正式跨入“长时程推理 × 异构分层路由 × 自演进”新范式。"
+    };
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">思</span>
+        <span>← 返回内参总览</span>
+      </a>
+      <div class="topbar-actions">
+        <span id="bridge-status" class="status-pill">
+          <span class="status-dot"></span><span>检测服务中…</span>
+        </span>
+        <button id="theme-toggle" class="icon-btn" type="button">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Report Header -->
+    <header class="report-header">
+      <div class="meta-row">
+        <span class="issue-num">NO.002</span>
+        <span>2026-12-26</span>
+        <span>·</span>
+        <span>轮换维度：底层范式与模型演进</span>
+        <span>·</span>
+        <span>预计阅读 9 分钟</span>
+      </div>
+      <div class="meta-row" style="margin-bottom: 16px;">
+        <span class="tag">底层范式</span>
+        <span class="tag">持久推理</span>
+        <span class="tag">模型路由</span>
+        <span class="tag">递归自改进</span>
+        <span class="tag">跨界启示</span>
+      </div>
+      <h1 class="report-title">当 AI 开始“连续思考 24 小时”并加速自我迭代：底层范式跃迁如何改写全球算力与产品账本？</h1>
+      <p class="report-subtitle">
+        2026 年 12 月短短 11 天里，Anthropic 证实 AI 能力年均增速翻倍、OpenAI 上线可自主运行 24 小时的持久推理模式、Google 把高频子代理单价压至 $1.5/$7.5、Claude 5.6 把“自适应思考”焊死成默认不可关闭——<strong>“问一句答一句”的冻结模型时代正式落幕，AI 的底层计量单位正在从「Token 文本」换代为「异步思维工时」。</strong>
+      </p>
+      <div class="header-cta">
+        <span style="font-size: 13px; color: var(--ink-muted);">想结合这场底层范式换代，推演你的产品架构或明年技术押注？</span>
+        <button
+          type="button"
+          class="btn-discuss"
+          data-discuss
+          data-section-title="全文深度讨论：持久推理与自演进新纪元"
+          data-section-summary="围绕 2026 年 12 月 10–21 日四大标志事件（Anthropic RSI 论文、GPT-6.3 Astra 持久模式、Gemini Helium 高频子代理、Claude 5.6 常开思考及无梯度改权重研究），剖析 AI 底层范式三代演进、分层路由经济账、可验证性护城河，以及软件×设计创业者的四大新机会。"
+        >💬 开启全文深度讨论</button>
+      </div>
+    </header>
+
+    <!-- 4-Step Loop Navigator -->
+    <nav class="loop-strip" aria-label="四段式分析闭环">
+      <a class="loop-step" href="#sec-1">
+        <div class="loop-step-num">STEP 01</div>
+        <div class="loop-step-label">前沿现象与真实场景</div>
+      </a>
+      <a class="loop-step" href="#sec-2">
+        <div class="loop-step-num">STEP 02</div>
+        <div class="loop-step-label">格局洞察与趋势预判</div>
+      </a>
+      <a class="loop-step" href="#sec-3">
+        <div class="loop-step-num">STEP 03</div>
+        <div class="loop-step-label">底层逻辑与价值链推演</div>
+      </a>
+      <a class="loop-step" href="#sec-4">
+        <div class="loop-step-num">STEP 04</div>
+        <div class="loop-step-label">落回创业者新现实抓手</div>
+      </a>
+    </nav>
+
+    <!-- Executive Summary -->
+    <section class="tldr-box">
+      <div class="tldr-label">核心洞察速览 · EXECUTIVE SUMMARY</div>
+      <ul>
+        <li><strong>四信号共振，范式正式换代</strong>：12 月 10–21 日的密集发布不是常规刷榜，而是共同宣告第三代 AI 架构成型——<strong>长时程持久推理（最长 24h）× 分层异构路由（质量档与高频档差价 5 倍+）× 自适应思考不可关闭 × 递归自改进加速</strong>。</li>
+        <li><strong>“可验证性”成为 AI 跨行业爆发的唯一闸门</strong>：在同一代旗舰上，代码迁移（89.6%）与科研实验（78.9%）已接近工程实用，而充满隐性博弈的多步法律任务仍停留在 17.5%。决定一个行业被 AI 改写速度的，不再是知识密度，而是能否低成本定义“对错判定器（Verifier）”。</li>
+        <li><strong>能力前沿与商用前沿开始撕裂</strong>：Anthropic 内部数据表明 AECI 能力指数斜率已从 15 点/年跳涨至 32 点/年，并首次对双用途高风险查询实施“强制降级路由”，叠加 14 天研发冷静期。未来 12–24 个月，“怎么管住长时程思考的成本与边界”将比“调哪个大模型”更值钱。</li>
+        <li><strong>创业者的跨界新窗口不在模型，而在“异步交互与验证层”</strong>：软件×设计复合团队真正该抢占的，不是复刻另一个对话框，而是<strong>快慢双脑路由架构、4–24 小时异步任务交互 UX、空间 3D 交互原型、以及垂类可验证评估台（Eval Harness）</strong>。</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section class="section" id="sec-1">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 · 前沿现象与实际应用场景切入</div>
+          <h2>2026 年 12 月这 11 天，全球 AI 界悄悄跨过了一条分水岭</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="01 前沿现象：12月四大事件与真实场景冲击"
+          data-section-summary="拆解 2026 年 12 月 10–21 日的标志性发布：Anthropic 递归自改进工作论文、GPT-6.3 Astra 24小时持久模式、Gemini Helium 高频子代理、Claude 5.6 常开自适应思考与无梯度权重自改写研究，及其在科研、迁移、法律与空间设计中的实际应用。"
+        >💬 讨论此观点</button>
+      </div>
+
+      <p>
+        过去三年，大多数从业者习惯了每隔几个月看一次“新模型跑分又涨了 2%”。但在刚刚过去的 <strong>2026 年 12 月 10 日至 21 日</strong>，全球头部实验室与学术界在短短 11 天里接连抛出的四个重磅动作，叠加一篇引发学界震动的自修改论文，已经不再是参数竞赛，而是把 AI 的工作方式连根拔起：
+      </p>
+
+      <p>
+        <strong>1. 12 月 10 日｜递归自改进从科幻论文变成经济学实证。</strong> The Anthropic Institute 发布 Working Paper No. 2026-04《递归自改进与 AI 进步速度》，首次用内部追踪的 <strong>AECI（Anthropic Epoch Capabilities Index）</strong>披露了一条陡峭的拐点曲线：2025 年 10 月以前，前沿 AI 能力大约以<strong>每年 15 点</strong>的稳态推进；但自 2025 年 10 月之后，随着 AI 大规模接管模型研发代码、实验设计与架构调优，推进斜率翻了一倍多，飙升至<strong>每年约 32 点</strong>。作者的经济学模型推演显示，若不加人为干预，当前约 186 点的能力指数在 2028 年底极可能突破 300 点——这意味着<strong>未来两年后的模型相对今天的跨度，将堪比今天相对 2019 年 GPT-2 的代差。</strong>
+      </p>
+
+      <p>
+        <strong>2. 12 月 11 日｜OpenAI GPT-6.3 Astra 把“秒级问答”拉长到“24 小时持久思考”。</strong> 除了 105 万总上下文（92.2 万输入 / 12.8 万输出）和原生音视频理解，Astra 最具颠覆性的不是基准分，而是在 Responses API 与桌面端推出的 <strong>Persistent Mode（持久模式）</strong>：开发者可以给它下达一个高约束目标与最长 <strong>24 小时</strong>的时间预算，它会在无人工干预下循环执行“写方案 → 调工具 → 跑测试验证 → 发现报错 → 换路径重试”。官方公布的实战指标极具穿透力：<strong>Vals Code Migration v1.1（复杂代码库迁移）达 89.6%、Terminal-Bench-Science 0.1（科研任务）达 78.9%、Terminal-Bench 4.1 达 67.3%</strong>。
+      </p>
+
+      <p>
+        <strong>3. 12 月 18 日｜Google DeepMind 亮出 Gemini Helium，把“高频廉价子代理”做到极致。</strong> 仅仅一周后，Google 没有硬碰“最贵最强”，而是精准卡位<strong>高并发执行层</strong>：104.8 万统一共享上下文（输入+思考+输出共用）、支持文本/音视频/PDF/Office 全模态输入，单价压到 <strong>$1.50 / $7.50（百万输入/输出 Token，隐式缓存输入更是低至 $0.075）</strong>。对比上一代 Hydrogen，它在解谜类测试上提速 15.9%、省下 30.2% Token，在全仓查 bug 的 SWE-sweep 上从 13.5% 跃至 18.9%——核心定位就是让企业敢一次拉起几十上百个并行子代理干脏活累活。
+      </p>
+
+      <p>
+        <strong>4. 12 月 21 日｜Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，把“深度思考”焊成不可关闭的出厂设置。</strong> 两者维持与 5.5 相同的定价（Opus $4/$20，Sonnet $2/$10，百万上下文/12.8 万输出），但 API 彻底取消了“关闭思考”开关——<strong>Adaptive Thinking（自适应思考）全天候常开</strong>。性能上，Opus 5.6 在 Artificial Analysis 智能指数冲上 <strong>65 分</strong>（较 Opus 5.5 的 55 分跨了一大步），FrontierCode 2.0 达约 57.6%；Sonnet 5.6 更从上一代的 ~15% 暴涨到 <strong>47%–52.1%</strong>，并直接下放成免费版默认模型。更耐人寻味的是两个细节：其一，空间视觉能力跃升并上线 <strong>Claude 3D Builds</strong>，一句话就能生成并迭代可交互 3D 场景与结构；其二，由于 Opus 5.6 触及内部 <strong>CB-2 双用途风险阈值</strong>，涉及高危生物、前沿网络安全、密码学与大模型预训练研究的请求会被<strong>自动拦截并路由回受限的旧检查点</strong>。
+      </p>
+
+      <p>
+        <strong>5. 同期学界暗线｜模型开始“不用梯度、自己重写自己权重”。</strong> 11 月中旬发表、12 月持续刷屏的跨校论文《Language Models Can Rewrite Their Own Weights》（Jiajun Fan 等，UIUC/CMU/Princeton/Stanford/Yale）展示了一个惊人实验：给开源的 <strong>Qwen3.5 27B</strong> 开放自身权重文件、Python 沙盒和错题反馈，它在<strong>不进行反向传播梯度训练</strong>的情况下，能自行定位引发死循环或错误推理的权重矩阵并直接手术式改写——验证通过的补丁永久写回模型，在未见过的新数学测试集上准确率净增 <strong>6.6 个百分点</strong>，甚至把一个严重损坏、几乎瘫痪的模型副本恢复了 <strong>80% 以上</strong>的能力。而更小的 2B/4B/9B 同家族模型均以失败或性能退化告终，证明<strong>“自我修复与演进”是一个随规模涌现的新门槛</strong>。
+      </p>
+
+      <div class="insight-card">
+        <div class="insight-card-head">
+          <span class="insight-title">跳出跑分表看现实：这正在改写哪 4 类真实行业现场？</span>
+          <button
+            type="button"
+            class="btn-discuss subtle"
+            data-discuss
+            data-section-title="跨行业现场：科学/金融迁移/法律/空间3D的冷暖分化"
+            data-section-summary="为什么同样是 2026 年底的旗舰模型，在科研自动化（78.9%）与老系统代码迁移（89.6%）上已接近规模替换，在多步法律代理（17.5%）上却仍举步维艰？"
+          >💬 聊一聊这个分化</button>
+        </div>
+        <p>
+          <strong>① 银行与制造老系统迁移：</strong>过去需要外包驻场半年的 Java/COBOL 升级与跨数据库重构，现在丢进 24 小时持久模式+单元测试套壳，一次通宵跑完 80%+ 迁移并自动附带回归验证报告；<strong>② 生物医药与材料科研：</strong>结合多模态与终端执行环境，AI 已经能连续数小时做仿真脚本调试、文献交叉验算与实验设计筛选；<strong>③ 工业与文创 3D 原型：</strong>非 CAD 专业团队借助空间视觉跃迁，直接从文本和草图产出可交互 3D 装配演示与场景预演；<strong>④ 高合规法律与战略尽调：</strong>依然在“冰河期”——GPT-6.3 Astra 在 Harvey Legal Agent v1.1 上得分仅 <strong>17.5%</strong>（对比竞品 5.8%–7.2% 虽大幅领先，但距离无人接管仍遥远），揭示了整个 AI 产业最核心的真相：<strong>决定替代速度的，不是聪明度，而是验证闭环。</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section" id="sec-2">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 · 垂类洞察与 AI 发展趋势预判</div>
+          <h2>从“单次答题机”到“思维工厂”：未来 6–24 个月的四大格局剧变</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="02 趋势预判：未来6-24个月底层范式与生态格局"
+          data-section-summary="剖析三代 AI 范式跃迁（预训练缩放 → 秒级思考 → 24h持久推理与自演进），并预判未来 6-24 个月模型分层、推理账本反转、安全检查点撕裂与开源追赶四大趋势。"
+        >💬 讨论此观点</button>
+      </div>
+
+      <p>
+        如果把视线拉高到 <strong>2027–2028 年</strong>，12 月这波密集发布实际上画出了未来两年的产业地形图。过去“选定一家 API、一个旗舰通吃全部业务、尽量压低 Prompt 字数”的粗糙做法正在迅速过时。
+      </p>
+
+      <!-- SVG FIGURE 1: 3 Generations Paradigm Evolution -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 1｜AI 底层范式三代演进图：从“参数记忆”走向“持久思考与自演进”</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 底层范式三代演进图">
+            <defs>
+              <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716c" />
+              </marker>
+              <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f" />
+              </marker>
+            </defs>
+
+            <!-- Editorial paper backdrop for dark-mode legibility -->
+            <rect x="1" y="1" width="758" height="298" rx="10" fill="#fbf9f5" stroke="#e5dfd5" />
+
+            <!-- Top progression header bar -->
+            <line x1="56" y1="42" x2="704" y2="42" stroke="#d4cbbd" stroke-width="3" />
+            <circle cx="132" cy="42" r="8" fill="#78716c" />
+            <circle cx="380" cy="42" r="8" fill="#b45309" />
+            <circle cx="628" cy="42" r="9" fill="#1e3a5f" />
+            <text x="132" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#57534e">GEN 1 · 2020 – 2024</text>
+            <text x="380" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">GEN 2 · 2024 下半 – 2026 上半</text>
+            <text x="628" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">GEN 3 · 2026 年底 – 2028 ★ 当前拐点</text>
+
+            <!-- Gen 1 Card -->
+            <rect x="24" y="64" width="216" height="162" rx="8" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="132" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#44403c">单次问答 · 预训练缩放</text>
+            <text x="132" y="110" text-anchor="middle" font-size="11" fill="#78716c">核心杠杆：更大参数 + 更多语料</text>
+            <line x1="40" y1="122" x2="224" y2="122" stroke="#d4cbbd" />
+            <text x="38" y="143" font-size="11.5" fill="#44403c">• 思考时长：&lt; 1 秒（直觉输出）</text>
+            <text x="38" y="164" font-size="11.5" fill="#44403c">• 权重状态：训练完即永久冻结</text>
+            <text x="38" y="185" font-size="11.5" fill="#44403c">• 交互单位：一问一答聊天框</text>
+            <text x="38" y="206" font-size="11.5" fill="#78716c">• 典型瓶颈：长链条任务频发幻觉</text>
+
+            <line x1="240" y1="145" x2="268" y2="145" stroke="#78716c" stroke-width="1.8" marker-end="url(#arr-slate)" />
+
+            <!-- Gen 2 Card -->
+            <rect x="272" y="64" width="216" height="162" rx="8" fill="#fef3c7" stroke="#d97706" />
+            <text x="380" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">秒/分思考 · RLVR 后训练</text>
+            <text x="380" y="110" text-anchor="middle" font-size="11" fill="#78350f">核心杠杆：推理时算力（Test-Time）</text>
+            <line x1="288" y1="122" x2="472" y2="122" stroke="#f59e0b" stroke-opacity="0.5" />
+            <text x="286" y="143" font-size="11.5" fill="#78350f">• 思考时长：数秒至数分钟 CoT</text>
+            <text x="286" y="164" font-size="11.5" fill="#78350f">• 权重状态：冻结 + 可选思考档位</text>
+            <text x="286" y="185" font-size="11.5" fill="#78350f">• 交互单位：单次代码/推理委托</text>
+            <text x="286" y="206" font-size="11.5" fill="#92400e">• 典型瓶颈：跨小时上下文断层</text>
+
+            <line x1="488" y1="145" x2="516" y2="145" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arr-navy)" />
+
+            <!-- Gen 3 Card -->
+            <rect x="520" y="64" width="216" height="162" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.8" />
+            <text x="628" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a5f">持久推理 × 自演进闭环</text>
+            <text x="628" y="110" text-anchor="middle" font-size="11" fill="#1e3a5f">核心杠杆：验证门控 + 分层路由</text>
+            <line x1="536" y1="122" x2="720" y2="122" stroke="#93b4d8" />
+            <text x="534" y="143" font-size="11.5" fill="#1c1917">• 思考时长：最长 24h 异步自主迭代</text>
+            <text x="534" y="164" font-size="11.5" fill="#1c1917">• 权重状态：常开思考 + 探索自改写</text>
+            <text x="534" y="185" font-size="11.5" fill="#1c1917">• 交互单位：带验收标准的任务合同</text>
+            <text x="534" y="206" font-size="11.5" font-weight="600" fill="#15803d">• 新瓶颈：验证器质量与成本护栏</text>
+
+            <!-- Bottom Empirical Bar: AECI Velocity -->
+            <rect x="24" y="242" width="712" height="42" rx="6" fill="#ffffff" stroke="#e5dfd5" />
+            <text x="40" y="267" font-size="12" font-weight="700" fill="#1c1917">实证斜率拐点（Anthropic AECI 能力指数）：</text>
+            <rect x="298" y="253" width="110" height="20" rx="4" fill="#e5dfd5" />
+            <text x="353" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#44403c">2025.10 前 ~15点/年</text>
+            <text x="422" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">→</text>
+            <rect x="436" y="252" width="144" height="22" rx="4" fill="#b45309" />
+            <text x="508" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2025.10 后 ~32点/年 (×2.1)</text>
+            <text x="594" y="267" font-size="11" fill="#1e3a5f" font-weight="600">2028 推演：或破 300 点</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：AECI 数据引自 The Anthropic Institute Working Paper No. 2026-04（2026-12-10），当前基线约 186 点。模型无梯度自改写权重尚属实验室前沿（Qwen3.5 27B），但已指明“冻结权重”范式的松动方向。
+        </figcaption>
+      </figure>
+
+      <h3>未来 6–24 个月的四大确定性预判</h3>
+
+      <p>
+        <strong>预判 1：“全能单模型”信仰破产，产业进入三层异构调度时代。</strong> 过去两年企业总想找一个“最好最便宜”的模型包打天下；2026 年底的价格与定位撕裂已经终结了这个幻想——顶层是<strong>持久推理旗舰</strong>（如 GPT-6.3 Astra，$8/$40，攻克 24 小时跨仓重构与科研攻坚），中层是<strong>常开思考主力</strong>（如 Claude Opus 5.6 $4/$20 与 Sonnet 5.6 $2/$10，负责系统架构、空间视觉与复杂评审），底层是<strong>极速高频子代理军团</strong>（如 Gemini Helium $1.5/$7.5，叠加开源阵营 Z.ai GLM-5.4、Moonshot Kimi K3.2 Flash、腾讯 Hy4.1 Flash 与阿里 Qwen4 生态）。未来一年，<strong>企业级 AI 应用的核心工程能力，是按任务难度动态派单的“智能路由器（Router）”。</strong>
+      </p>
+
+      <p>
+        <strong>预判 2：推理账本出现“剪刀差”——缓存单价暴跌 20 倍，但思考 Token 账单飙升 5–10 倍。</strong> 看价格表必须看隐藏行：GPT-6.3 Astra 的缓存输入仅 <strong>$0.40/百万</strong>（标准输入的 1/20），Gemini Helium 隐式缓存低至 <strong>$0.075/百万</strong>——“塞进百万级上下文、反复读取整个代码库或企业知识库”已经接近免费；但反过来，由于<strong>内部思考 Token 计入昂贵的输出端</strong>（且 Claude 5.6 不可关闭思考、Astra 持久模式可连跑一整天），一次失控的自主循环轻易就能烧掉几十美元。2027 年，FinOps（云成本优化）将进化为 <strong>ThinkOps（思维预算治理）</strong>。
+      </p>
+
+      <p>
+        <strong>预判 3：开源与闭源的竞赛轴线发生偏转——“可本地自进化”将成为开源的新杀手锏。</strong> 闭源三巨头靠算力集群与持久运行平台领跑，但《Language Models Can Rewrite Their Own Weights》揭示了一条非对称路径：一旦 27B–70B 级别的开源权重（如 Qwen4、GLM-5.4 等）在边缘侧或私有集群上掌握稳定的“沙盒自我修补与垂类微调”能力，金融、军工、医疗等严禁数据出域的行业将获得<strong>“不依赖云端重新训练、越用越贴合本行业规则”</strong>的活体模型——这会重塑私有化 AI 的长期商业版图。
+      </p>
+
+      <p>
+        <strong>预判 4：“能力前沿”与“商用许可前沿”正式分化，AI 治理变成产品架构刚需。</strong> Anthropic CEO Dario Amodei 宣布在新旗舰参与下一代研发前强制执行 <strong>14 天冷静等待期</strong>，Opus 5.6 首次内置“触及 CB-2 风险即自动降级路由至旧检查点”的硬开关。这意味着全球 AI 监管与大厂风控已从“口号对齐”进入“运行时拦截”阶段。任何把 AI 嵌入核心生产的企业，都必须做好<strong>“某天某些敏感查询被上游静默降级或拒绝”</strong>的容灾与多供应商备份。
+      </p>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section" id="sec-3">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 · 战略级底层逻辑与价值链推演</div>
+          <h2>算穿这一轮范式变革：谁在收割红利，谁在被悄悄掏空？</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="03 底层逻辑与价值链：验证为王与双轨经济账"
+          data-section-summary="深度推演三大底层规律：可验证性决定 AI 渗透边界；模型定价分层下的最优路由象限；以及全球 AI 价值链从“卖模型接口”向“验证环境 + 异步编排 + 人类品味判断”迁移。"
+        >💬 讨论此观点</button>
+      </div>
+
+      <p>
+        剥开所有喧嚣的发布会术语，这轮底层范式跃迁背后只有三条冷酷而清晰的第一性原理。读懂这三条规律，你就能提前 12 个月判断哪些赛道会暴富、哪些中间件会被巨头一口吞掉。
+      </p>
+
+      <h3>第一性原理 A：可验证性（Verifiability）是比参数量更残酷的分水岭</h3>
+      <p>
+        为什么“持久推理 24 小时”能把代码迁移拉到 89.6%、把科研拉到 78.9%，却还在法律代理上卡在 17.5%？答案藏在 <strong>RLVR（可验证奖励强化学习）与推理时搜索的数学前提里</strong>：AI 连续思考 24 小时之所以不会“越想越疯”，前提是每走一步都有一个<strong>确定、廉价、机器可读的裁判（Verifier）</strong>——编译器报不报错？单元测试过没过？物理仿真收不收敛？数学证明能不能被 Lean 验证？
+      </p>
+      <p>
+        一旦进入“好不好看、值不值得做、合同里哪条暗藏商业博弈”的<strong>非确定性模糊域</strong>，没有机器裁判，AI 自己给自己打分就会陷入迎合与自嗨的“幻觉共振”。<strong>这直接决定了全社会的价值重分配：越容易构建自动化验证器的行业，执行成本越迅速归零；越依赖跨主体信任、审美判断与模糊权衡的环节，人类的定义权就越昂贵。</strong>
+      </p>
+
+      <!-- SVG FIGURE 2: Model Ecosystem & Routing Quadrant -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 2｜2026 年底全球前沿模型生态格局与“任务—成本”分层路由象限</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全球前沿模型生态格局与分层路由象限图">
+            <defs>
+              <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+              </marker>
+            </defs>
+
+            <!-- Backdrop -->
+            <rect x="1" y="1" width="758" height="366" rx="10" fill="#fbf9f5" stroke="#e5dfd5" />
+
+            <!-- Quadrant backgrounds -->
+            <rect x="86" y="42" width="314" height="142" fill="#eef3f8" stroke="#d4cbbd" />
+            <rect x="400" y="42" width="318" height="142" fill="#fef3c7" fill-opacity="0.65" stroke="#d4cbbd" />
+            <rect x="86" y="184" width="314" height="136" fill="#dcfce7" fill-opacity="0.55" stroke="#d4cbbd" />
+            <rect x="400" y="184" width="318" height="136" fill="#f3efe9" fill-opacity="0.65" stroke="#d4cbbd" />
+
+            <!-- Axes -->
+            <line x1="86" y1="184" x2="718" y2="184" stroke="#78716c" stroke-width="1.5" />
+            <line x1="400" y1="42" x2="400" y2="320" stroke="#78716c" stroke-width="1.5" />
+
+            <!-- Axis Titles -->
+            <text x="402" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">▲ 任务复杂度 / 长时程自主推理深度（高约束 · 多步骤验证）</text>
+            <text x="402" y="344" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">▼ 单百万输出 Token 成本（低价高频执行 ◀────────▶ 高价深度算力）</text>
+            <text x="26" y="184" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d" transform="rotate(-90 26 184)">性价比 / 并发吞吐优先</text>
+            <text x="742" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309" transform="rotate(90 742 184)">攻坚极限 / 长时程兜底</text>
+
+            <!-- Price ticks -->
+            <text x="150" y="314" text-anchor="middle" font-size="10.5" fill="#78716c">&lt; $5 / M 输出</text>
+            <text x="310" y="314" text-anchor="middle" font-size="10.5" fill="#78716c">~$7.5–$10 / M</text>
+            <text x="485" y="314" text-anchor="middle" font-size="10.5" fill="#78716c">~$20 / M</text>
+            <text x="645" y="314" text-anchor="middle" font-size="10.5" fill="#78716c">~$40 / M（不含持久累加）</text>
+
+            <!-- Quadrant Labels -->
+            <text x="100" y="62" font-size="11.5" font-weight="700" fill="#1e3a5f">高智价比主力区（日常复杂任务首选）</text>
+            <text x="414" y="62" font-size="11.5" font-weight="700" fill="#92400e">尖峰持久推理区（疑难攻坚与无人值守）</text>
+            <text x="100" y="204" font-size="11.5" font-weight="700" fill="#166534">并行子代理军团区（80% 高频流量承接）</text>
+            <text x="414" y="204" font-size="11.5" font-weight="700" fill="#78716c">⚠ 过度付费警示区（勿拿重炮打蚊子）</text>
+
+            <!-- Bubble: Claude Sonnet 5.6 -->
+            <rect x="208" y="88" width="174" height="58" rx="8" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6" />
+            <text x="295" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">Claude Sonnet 5.6</text>
+            <text x="295" y="128" text-anchor="middle" font-size="10.5" fill="#44403c">$2 / $10 · 常开思考 · 1M 上下文</text>
+            <text x="295" y="141" text-anchor="middle" font-size="9.5" fill="#15803d">FrontierCode 跃至 47–52%</text>
+
+            <!-- Bubble: Claude Opus 5.6 -->
+            <rect x="416" y="78" width="144" height="72" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8" />
+            <text x="488" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Claude Opus 5.6</text>
+            <text x="488" y="117" text-anchor="middle" font-size="10.5" fill="#44403c">$4 / $20 · AA 指数 65</text>
+            <text x="488" y="132" text-anchor="middle" font-size="9.5" fill="#78350f">空间/3D 跃升 · 常开思考</text>
+            <text x="488" y="144" text-anchor="middle" font-size="9" fill="#b91c1c">含 CB-2 降级路由拦截</text>
+
+            <!-- Bubble: GPT-6.3 Astra -->
+            <rect x="572" y="68" width="136" height="84" rx="8" fill="#1e3a5f" stroke="#152b47" stroke-width="1.8" />
+            <text x="640" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">GPT-6.3 Astra</text>
+            <text x="640" y="110" text-anchor="middle" font-size="10.5" fill="#eef3f8">$8 / $40 · 缓存 $0.40</text>
+            <text x="640" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="#fde68a">24h Persistent 模式</text>
+            <text x="640" y="142" text-anchor="middle" font-size="9.5" fill="#d6e4f2">迁移 89.6% · 科研 78.9%</text>
+
+            <!-- Bubble: Gemini Helium -->
+            <rect x="206" y="218" width="176" height="62" rx="8" fill="#15803d" stroke="#14532d" stroke-width="1.6" />
+            <text x="294" y="241" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Gemini Helium</text>
+            <text x="294" y="258" text-anchor="middle" font-size="10.5" fill="#dcfce7">$1.5 / $7.5 · 缓存 $0.075</text>
+            <text x="294" y="272" text-anchor="middle" font-size="9.5" fill="#bbf7d0">全模态 1M · 专为并行子代理优化</text>
+
+            <!-- Bubble: Open Weight Fleet -->
+            <rect x="98" y="220" width="98" height="72" rx="8" fill="#ffffff" stroke="#15803d" stroke-dasharray="4 3" />
+            <text x="147" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">开源主力集群</text>
+            <text x="147" y="259" text-anchor="middle" font-size="9.5" fill="#44403c">GLM-5.4 / Qwen4</text>
+            <text x="147" y="273" text-anchor="middle" font-size="9.5" fill="#44403c">Kimi K3.2 Flash</text>
+            <text x="147" y="286" text-anchor="middle" font-size="9" fill="#15803d">私有部署 · 可自改写</text>
+
+            <!-- Routing Escalation Curve -->
+            <path d="M 330 218 Q 378 168 416 142" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-gold)" />
+            <rect x="422" y="226" width="282" height="66" rx="6" fill="#ffffff" stroke="#d4cbbd" />
+            <text x="436" y="246" font-size="11.5" font-weight="700" fill="#92400e">★ 最优路由原则（省下 60%+ 推理税）</text>
+            <text x="436" y="265" font-size="10.5" fill="#44403c">80% 检索/初稿/并行子代理 → Helium/开源；</text>
+            <text x="436" y="281" font-size="10.5" fill="#44403c">验证失败再逐级升档 Sonnet / Opus / Astra</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：API 单价为 2026 年 12 月公开基准价（百万输入/输出 Token，美元；长上下文阶梯价与思考 Token 累加另计）。不同基准测试来源见文末信源说明。
+        </figcaption>
+      </figure>
+
+      <h3>第一性原理 B：价值链正在从“模型接口层”向“两侧”剧烈挤压</h3>
+      <p>
+        随着模型自己就能调度工具、连续运行 24 小时、甚至把免费版拉到上一代旗舰水平，<strong>大量停留在“单薄 Prompt 套壳 + 聊天 UI”的中间层 AI SaaS 正在迎来二次出清</strong>。真正稳固的利润正聚拢向价值链的上下两端：
+      </p>
+      <p>
+        <strong>向下，聚拢在“算力能源 + 推理调度内核”。</strong> 持久推理是吞金兽，单次复杂任务的 Token 消耗动辄是普通问答的几十到数百倍，数据中心电力、KV Cache 优化与高吞吐芯片仍是硬通货。
+      </p>
+      <p>
+        <strong>向上，聚拢在“上下文与验证环境（Context + Eval）”和“意图与责任承担（Intent + Liability）”。</strong> 谁握着企业真实的私有数据连接、历史边界案例（Edge Cases）和自动化验收脚本，谁就能让 Gemini Helium 干出接近顶级旗舰的活；而当 AI 在后台跑完 12 小时生成了一套方案或代码，<strong>最终拍板签字、为业务后果和法律合规买单、并赋予作品独特品牌灵魂的，依然是人。</strong>
+      </p>
+
+      <h3>第一性原理 C：速度翻倍的世界里，“可控性溢价”超过“聪明度溢价”</h3>
+      <p>
+        Anthropic AECI 斜率翻倍意味着模型本身每半年就会发生一次体感换代，任何压注在“某一家模型的独特奇技淫巧”上的产品都会在 6 个月内贬值归零。相反，<strong>跨模型的路由韧性、成本熔断机制、人类可审阅的中间状态界面、以及防幻觉/防降级的兜底流程</strong>，会随着底层模型越强而变得越不可或缺——就像电越来越便宜，但电网调压器、断路器和配电设计师的刚需永远不会消失。
+      </p>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section" id="sec-4">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 · 回到创业者视角：可延展、可落地的新现实场景</div>
+          <h2>跳出“卷价格”，软件×设计创业者可以抢先卡位的 4 个新现实入口</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="04 创业者抓手：从底层范式换代切入4个新机会"
+          data-section-summary="不同于上一期讨论的报价模式重构，本期落回技术架构与新需求面：快慢双脑模型路由、异步长任务交互 UX、空间3D轻量化创意交付、以及行业可验证评估台（Domain Eval Harness）。"
+        >💬 讨论落地方案</button>
+      </div>
+
+      <p>
+        拉回到「软件开发 × 设计创意」创业公司负责人的观察锚点：这轮 12 月范式换代对你最大的好消息，是<strong>“做一个能连跑一整晚帮你干完活的产品”第一次变成中小团队也能调用的 API 能力</strong>，而且大多数传统竞品还停留在“把旧软件贴个聊天挂件”的认知阶段。下面 4 个现实入口，不靠烧融资，下个月就能立项验证：
+      </p>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <div>
+            <span class="action-meta">抓手 01 · 架构降本与韧性（本月可做）</span>
+            <h4>把所有 AI 功能改成「快慢双脑 + 多供应商路由」</h4>
+            <p>立即审计你们现有内部工具与客户项目里“一个旗舰模型硬抗所有请求”的浪费点。按<strong>难度阶梯路由</strong>重构：80% 批量抽取、初稿与并行子代理切给 Gemini Helium 或国产高速开源模型（利用隐式缓存吃掉 10–20× 成本差），只有验证失败或复杂规划才升档至 Sonnet / Opus 5.6 / Astra；同时预设降级容灾，防上游安全拦截或思考超时拖垮用户体验。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="落地抓手01：快慢双脑模型路由架构"
+              data-section-summary="如何设计轻量的任务难度路由器（Router）来混用 Helium / 开源模型与 Opus 5.6 / Astra，并解决 Claude 5.6 常开思考带来的延迟与成本上升？"
+            >💬 探讨此抓手落地细节</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">抓手 02 · AI 原生交互新蓝海（下月可做）</span>
+            <h4>抢先设计「4–24 小时异步任务」的交互语言</h4>
+            <p>全行业几乎还没有成熟的 <strong>Long-Horizon Agent UX</strong> 规范！当客户的任务从“等 5 秒看流式吐字”变成“睡前派单、明早验收”，产品亟需全新的界面组件：<strong>预算滑块与 Token 封顶熔断器、阶段性里程碑快照、AI 决策置信度热图、一键分叉回滚与人类批注接管区</strong>。把这套 UX 模板沉淀出来，既能做出惊艳的自研微产品，也是传统 B 端企业急需的新设计品类。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="落地抓手02：异步长任务 Agent UX 交互规范"
+              data-section-summary="当 AI 任务运行长达数小时，产品经理与设计师如何重新定义进度反馈、成本熔断、错误回滚与人类签字验收界面？"
+            >💬 探讨此抓手落地细节</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">抓手 03 · 跨界创意增量（本季度可做）</span>
+            <h4>借力空间视觉跃迁，切入「轻量化交互 3D」新市场</h4>
+            <p>Opus 5.6 等新一代模型打通了多模态空间理解与 <strong>3D Artifacts（如 Claude 3D Builds）</strong>。过去定制一套带物理交互的网页 3D 展厅、硬件装配演示、文旅沙盘或商业空间预演，需要资深 3D 建模师+Three.js 工程师磨两个月；现在你们的创意设计基因刚好能接住这个杠杆，为硬件初创、展陈活动与新消费品牌提供<strong>“周级交付的可交互空间体验”</strong>。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="落地抓手03：AI空间视觉与轻量化3D交互交付"
+              data-section-summary="软件×设计团队如何结合新一代空间视觉模型与 WebGL/Three.js，低成本切入硬件演示、品牌空间与交互展陈等高审美增量市场？"
+            >💬 探讨此抓手落地细节</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">抓手 04 · 最硬的护城河（90 天布局）</span>
+            <h4>帮垂直行业客户建「私有验证器（Domain Eval Harness）」</h4>
+            <p>回到第 03 节的第一性原理：<strong>没有验证器，就没有 24 小时持久推理。</strong> 制造业的 BOM 校验、电商的合规与转化规范、金融的审计规则、甚至品牌自身的视觉调性手册——把客户脑子里的隐性验收标准，翻译成机器可读的 <strong>自动化测试集 + 评分量表 + 沙盒回归台</strong>。谁帮客户握住了“裁判权”，谁就成了 AI 时代最难被替换的长期伙伴。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="落地抓手04：行业可验证评估台（Eval Harness）"
+              data-section-summary="非科研、非纯代码类的传统企业（如品牌电商、制造、企服），如何把隐性经验转化为 AI 持久推理可识别的自动化评估集与验收门禁？"
+            >💬 探讨此抓手落地细节</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG FIGURE 3: Persistent Reasoning Product Architecture -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 3｜面向“持久推理时代”的 AI 产品参考架构：意图、路由、验证与治理闭环</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="面向持久推理时代的 AI 产品参考架构图">
+            <defs>
+              <marker id="arr-p3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f" />
+              </marker>
+            </defs>
+
+            <!-- Backdrop -->
+            <rect x="1" y="1" width="758" height="218" rx="10" fill="#fbf9f5" stroke="#e5dfd5" />
+
+            <!-- Layer 1: Human Intent & Budget -->
+            <rect x="20" y="34" width="152" height="106" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.5" />
+            <text x="96" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">① 意图与预算契约</text>
+            <text x="32" y="79" font-size="10.5" fill="#44403c">• 目标与禁止边界</text>
+            <text x="32" y="96" font-size="10.5" fill="#44403c">• 最长耗时 (如 4h/24h)</text>
+            <text x="32" y="113" font-size="10.5" fill="#44403c">• Token 熔断上限 ($)</text>
+            <text x="32" y="130" font-size="10.5" font-weight="600" fill="#1e3a5f">UX 新组件发力点</text>
+
+            <line x1="172" y1="87" x2="198" y2="87" stroke="#1e3a5f" stroke-width="1.8" marker-end="url(#arr-p3)" />
+
+            <!-- Layer 2: Multi-tier Router -->
+            <rect x="202" y="24" width="176" height="126" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="290" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">② 快慢双脑路由器</text>
+            <rect x="214" y="56" width="152" height="26" rx="5" fill="#dcfce7" stroke="#15803d" />
+            <text x="290" y="73" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">高频层：Helium / 开源 (80%)</text>
+            <rect x="214" y="88" width="152" height="26" rx="5" fill="#ffffff" stroke="#1e3a5f" />
+            <text x="290" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a5f">主力层：Sonnet/Opus 5.6</text>
+            <rect x="214" y="120" width="152" height="22" rx="5" fill="#1e3a5f" />
+            <text x="290" y="135" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">兜底层：Astra 持久攻坚</text>
+
+            <line x1="378" y1="87" x2="404" y2="87" stroke="#1e3a5f" stroke-width="1.8" marker-end="url(#arr-p3)" />
+
+            <!-- Layer 3: Domain Verifier -->
+            <rect x="408" y="34" width="156" height="106" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.8" />
+            <text x="486" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">③ 私有验证门禁</text>
+            <text x="420" y="79" font-size="10.5" fill="#44403c">• 单测 / 沙盒 / 仿真</text>
+            <text x="420" y="96" font-size="10.5" fill="#44403c">• 业务规则与品牌规范</text>
+            <text x="420" y="113" font-size="10.5" fill="#44403c">• 合规/降级异常检测</text>
+            <text x="420" y="130" font-size="10.5" font-weight="700" fill="#15803d">★ 核心壁垒护城河</text>
+
+            <line x1="564" y1="87" x2="590" y2="87" stroke="#1e3a5f" stroke-width="1.8" marker-end="url(#arr-p3)" />
+
+            <!-- Layer 4: Human Milestone -->
+            <rect x="594" y="34" width="146" height="106" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.5" />
+            <text x="667" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">④ 里程碑签字台</text>
+            <text x="606" y="79" font-size="10.5" fill="#44403c">• 关键节点人工复核</text>
+            <text x="606" y="96" font-size="10.5" fill="#44403c">• 置信度与改动 diff</text>
+            <text x="606" y="113" font-size="10.5" fill="#44403c">• 一键分叉与安全回滚</text>
+            <text x="606" y="130" font-size="10.5" font-weight="600" fill="#b45309">人类审美与责任锚点</text>
+
+            <!-- Feedback loop arrow -->
+            <path d="M 486 140 L 486 164 L 290 164 L 290 152" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-p3)" />
+            <rect x="330" y="155" width="118" height="18" rx="9" fill="#b45309" />
+            <text x="389" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">未通过 → 升档重试</text>
+
+            <!-- Bottom Cache & Audit Strip -->
+            <rect x="20" y="180" width="720" height="26" rx="6" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="380" y="197" text-anchor="middle" font-size="11" font-weight="600" fill="#44403c">统一底座：百万上下文隐式缓存（$0.075–$0.40/M） · 全链路思维日志审计 · 敏感任务多模型灾备切换</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：从上一代“输入框 → 单模型 → 返回答案”的直线流程，升级为带预算契约、分层路由与私有验证门禁的异步闭环。软件×设计团队既能把这套骨架用于自研产品，也能把它封装为高溢价企业级解决方案。
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Bottom Interactive Discussion Panel -->
+    <section class="discuss-panel">
+      <h3>带着今天的困惑，直接在项目里开个窗口深聊</h3>
+      <p>点击下方按钮，将在 Antigravity 的「AI 深度思考」项目下自动新建一个专属讨论窗口，带入本期完整上下文，由你的 AI 战略顾问结合全球前沿趋势与你的实际业务做深水区推演。</p>
+      <div class="discuss-input-row">
+        <input
+          id="custom-question"
+          class="discuss-input"
+          type="text"
+          placeholder="（可选）输入你最想深挖的一个问题，例如：我想挑一个垂直场景做带异步验证台的微产品，该怎么选切入点？"
+        />
+        <button
+          type="button"
+          class="btn-discuss"
+          data-discuss
+          data-question-input="custom-question"
+          data-section-title="定制答疑：持久推理与自演进时代的产品与战略"
+          data-section-summary="基于 NO.002 期日报《AI 跨入持久推理与自演进新纪元》，结合用户自定义问题，按“前沿现象 → 趋势与垂类预判 → 底层逻辑推演 → 可落地新现实抓手”闭环深度拆解。"
+        >💬 发起专属讨论窗口</button>
+      </div>
+    </section>
+
+    <div class="sources-box">
+      <strong>本期核验信源与关键数据索引（2026 年 11–12 月）：</strong>
+      <ul>
+        <li>The Anthropic Institute Working Paper No. 2026-04《Recursive Self-Improvement and the Pace of AI Progress》（2026-12-10，Charles I. Jones 等）：AECI 斜率 15 → 32 点/年及 2028 年突破 300 点的经济推演，以及 Dario Amodei 宣布的 14 天研发冷静期公开表态。</li>
+        <li>OpenAI《GPT-6.3 Astra》发布资料与 API 定价说明（2026-12-11）：1.05M 上下文、Persistent Mode 24 小时运行参数、$8/$0.40/$40 定价及 Vals Code Migration v1.1（89.6%）、Terminal-Bench-Science（78.9%）、Harvey Legal Agent（17.5%）等评测数据。</li>
+        <li>Google DeepMind《Gemini Helium》发布与开发文档（2026-12-18）：1,048,576 共享上下文、$1.50/$0.075/$7.50 定价、并行子代理优化及 SWE-sweep（18.9%）对比数据。</li>
+        <li>Anthropic《Claude Opus 5.6 &amp; Sonnet 5.6》发布公告与 System Card（2026-12-21）：常开 Adaptive Thinking、Claude 3D Builds、$4/$20 与 $2/$10 定价、AA 智能指数（65）、FrontierCode 2.0 及 CB-2 安全降级路由说明。</li>
+        <li>Jiajun Fan 等《Language Models Can Rewrite Their Own Weights》（arXiv，2026-11 发布、12 月持续引发学界讨论）：Qwen3.5 27B 无梯度自我改写权重（数学 +6.6 点、受损模型恢复 &gt;80%）及小模型失效阈值观察。</li>
+        <li>开源阵营动态参考：Z.ai GLM-5.4、Moonshot Kimi K3.2 Flash、Tencent Hy4.1 Flash 与 Alibaba Qwen4 生态（2026 年 12 月追踪）。</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

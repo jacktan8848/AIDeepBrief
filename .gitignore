@@ -1,0 +1,12 @@
+.runtime/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+server/storage/
+server/.env
+ios/build/
+ios/*.xcodeproj/
+*.ipa
+*.xcarchive
+

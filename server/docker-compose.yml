@@ -1,0 +1,11 @@
+services:
+  ai-brief-server:
+    build: .
+    container_name: ai-brief-server
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8765:8000"
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped

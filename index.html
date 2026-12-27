@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 深度思考 · 每日战略内参</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">思</span>
+        <span>AI 深度思考 · 战略内参</span>
+      </a>
+      <div class="topbar-actions">
+        <span id="bridge-status" class="status-pill">
+          <span class="status-dot"></span><span>检测服务中…</span>
+        </span>
+        <button id="theme-toggle" class="icon-btn" type="button">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="meta-row">
+        <span class="issue-num">DAILY STRATEGIC BRIEF</span>
+        <span>以软件×设计创业者为锚点 · 窥探整个 AI 界的前沿动向与深度洞察</span>
+      </div>
+      <h1>AI 深度思考日报</h1>
+      <p>每天上午 9:00 自动更新一篇深度长思考。跳出单一行业局限，覆盖模型范式、Agent 生态、多模态硬件、AI 原生产品与产业跨界重构，坚持四段式闭环：<strong>实际应用场景 → 垂类洞察与 AI 趋势预判 → 战略商业模式推演 → 落回可发展、可落地的现实场景</strong>。</p>
+    </section>
+
+    <div id="filter-bar" class="filter-bar"></div>
+    <div id="report-list" class="report-list">
+      <p style="color: var(--ink-muted);">正在加载历史内参目录…</p>
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (async function loadIndex() {
+      const listEl = document.getElementById("report-list");
+      const filterEl = document.getElementById("filter-bar");
+      try {
+        const res = await fetch("data/topics.json", { cache: "no-store" });
+        const data = await res.json();
+        const items = (data.reports || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        const allTags = Array.from(new Set(items.flatMap((i) => i.tags || [])));
+        let activeTag = "全部";
+
+        function renderFilters() {
+          filterEl.innerHTML = "";
+          ["全部", ...allTags].forEach((tag) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "filter-chip" + (tag === activeTag ? " active" : "");
+            btn.textContent = tag;
+            btn.onclick = () => {
+              activeTag = tag;
+              renderFilters();
+              renderList();
+            };
+            filterEl.appendChild(btn);
+          });
+        }
+
+        function renderList() {
+          const filtered = activeTag === "全部" ? items : items.filter((i) => (i.tags || []).includes(activeTag));
+          if (!filtered.length) {
+            listEl.innerHTML = '<p style="color: var(--ink-muted);">暂无匹配日报。</p>';
+            return;
+          }
+          listEl.innerHTML = filtered
+            .map(
+              (item) => `
+              <article class="report-card">
+                <div class="meta-row" style="margin-bottom:6px;">
+                  <span class="issue-num">NO.${String(item.issue || 1).padStart(3, "0")}</span>
+                  <span>${item.date}</span>
+                  <span>·</span>
+                  <span>${item.dimension || "战略推演"}</span>
+                  ${(item.tags || []).map((t) => `<span class="tag">${t}</span>`).join("")}
+                </div>
+                <h2 class="report-card-title">
+                  <a href="${encodeURI(item.file)}">${item.title}</a>
+                </h2>
+                <p class="report-card-summary">${item.summary}</p>
+                <div class="report-card-footer">
+                  <a href="${encodeURI(item.file)}" style="font-weight:600;font-size:14px;">阅读完整内参 →</a>
+                  <button
+                    type="button"
+                    class="btn-discuss subtle"
+                    data-discuss
+                    data-date="${item.date}"
+                    data-report-title="${item.title.replace(/"/g, "&quot;")}"
+                    data-report-file="${item.file}"
+                    data-section-title="全文深度讨论"
+                    data-section-summary="${item.summary.replace(/"/g, "&quot;")}"
+                  >💬 开启深度讨论</button>
+                </div>
+              </article>
+            `
+            )
+            .join("");
+        }
+
+        renderFilters();
+        renderList();
+      } catch (e) {
+        listEl.innerHTML = `<p style="color: var(--danger);">加载目录失败：请通过本地服务 <code>http://127.0.0.1:8765/</code> 打开本页面。</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>
