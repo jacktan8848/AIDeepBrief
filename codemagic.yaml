@@ -1,0 +1,41 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build Unsigned iOS IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          brew install xcodegen
+      - name: Generate Xcode project
+        script: |
+          cd ios
+          xcodegen generate
+      - name: Build unsigned iOS app
+        script: |
+          cd ios
+          xcodebuild \
+            -project AIDeepBrief.xcodeproj \
+            -scheme AIDeepBrief \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+      - name: Package unsigned .ipa
+        script: |
+          cd ios
+          APP_PATH="build/Build/Products/Release-iphoneos/AIDeepBrief.app"
+          rm -rf build/Payload build/AIDeepBrief-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/
+          cd build
+          zip -r -y AIDeepBrief-unsigned.ipa Payload
+          ls -lh AIDeepBrief-unsigned.ipa
+    artifacts:
+      - ios/build/AIDeepBrief-unsigned.ipa
