@@ -1,4 +1,5 @@
 import SwiftUI
+import MarkdownUI
 
 struct DiscussionChatView: View {
     @EnvironmentObject private var store: AppStore
@@ -16,6 +17,12 @@ struct DiscussionChatView: View {
     @State private var errorMessage: String?
     @State private var streamTask: Task<Void, Never>?
 
+    private let quickPrompts = [
+        "给出 30 天内可验证的 MVP 切入点",
+        "用反方视角做一次压力测试",
+        "拆解最容易踩的 3 个商业化陷阱"
+    ]
+
     init(newContext: DiscussContext) {
         self.newContext = newContext
         self.existingDiscussionId = nil
@@ -27,96 +34,102 @@ struct DiscussionChatView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            if let disc = discussion {
-                contextBanner(disc)
-            } else if let ctx = newContext {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(ctx.sectionTitle)
-                        .font(.subheadline.bold())
-                        .lineLimit(1)
-                    Text(ctx.reportTitle)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(Color(.secondarySystemBackground))
-            }
+        ZStack {
+            EditorialTheme.paper.ignoresSafeArea()
 
-            Divider()
+            VStack(spacing: 0) {
+                contextHeader
+                EditorialDivider()
 
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 14) {
-                        if isLoading && messages.isEmpty {
-                            HStack {
-                                Spacer()
-                                ProgressView("正在准备战略顾问对话…")
-                                Spacer()
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 18) {
+                            if isLoading && messages.isEmpty {
+                                HStack(spacing: 10) {
+                                    ProgressView()
+                                        .tint(EditorialTheme.accent)
+                                    Text("正在连接战略顾问…")
+                                        .font(.system(size: 14))
+                                        .foregroundColor(EditorialTheme.inkSecondary)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, 48)
                             }
-                            .padding(.top, 40)
-                        }
 
-                        ForEach(messages) { msg in
-                            MessageBubble(message: msg)
+                            ForEach(messages) { msg in
+                                EditorialMessageView(message: msg) {
+                                    store.showToastMessage("已复制到剪贴板", icon: "doc.on.doc")
+                                }
                                 .id(msg.id)
-                        }
+                            }
 
-                        if isStreaming {
-                            MessageBubble(
-                                message: ChatMessage(
-                                    id: "streaming",
-                                    discussionId: discussion?.id,
-                                    role: "assistant",
-                                    content: streamingText.isEmpty ? "正在深度思考中…" : streamingText,
-                                    createdAt: ""
-                                ),
-                                isLiveStreaming: true
-                            )
-                            .id("streaming-anchor")
-                        }
+                            if isStreaming {
+                                EditorialMessageView(
+                                    message: ChatMessage(
+                                        id: "streaming",
+                                        discussionId: discussion?.id,
+                                        role: "assistant",
+                                        content: streamingText.isEmpty ? "正在深度拆解中…" : streamingText,
+                                        createdAt: ""
+                                    ),
+                                    isLiveStreaming: true
+                                )
+                                .id("streaming-anchor")
+                            }
 
-                        if let errorMessage {
-                            Text(errorMessage)
-                                .font(.caption)
-                                .foregroundColor(.red)
+                            if let errorMessage {
+                                HStack(alignment: .top, spacing: 8) {
+                                    Image(systemName: "exclamationmark.circle.fill")
+                                        .foregroundColor(EditorialTheme.danger)
+                                    Text(errorMessage)
+                                        .font(.system(size: 13))
+                                        .foregroundColor(EditorialTheme.danger)
+                                }
                                 .padding(12)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.red.opacity(0.08))
+                                .background(EditorialTheme.danger.opacity(0.08))
                                 .cornerRadius(10)
+                            }
+
+                            if !isStreaming && !messages.isEmpty && discussion != nil {
+                                quickPromptStrip
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 18)
+                    }
+                    .onChange(of: messages.count) { _ in
+                        withAnimation(.easeOut(duration: 0.25)) {
+                            proxy.scrollTo(messages.last?.id, anchor: .bottom)
                         }
                     }
-                    .padding(16)
-                }
-                .onChange(of: messages.count) { _ in
-                    withAnimation {
-                        proxy.scrollTo(messages.last?.id, anchor: .bottom)
+                    .onChange(of: streamingText) { _ in
+                        proxy.scrollTo("streaming-anchor", anchor: .bottom)
                     }
                 }
-                .onChange(of: streamingText) { _ in
-                    proxy.scrollTo("streaming-anchor", anchor: .bottom)
-                }
+
+                EditorialDivider()
+                inputBar
             }
-
-            Divider()
-
-            inputBar
         }
-        .navigationTitle("AI 深度讨论")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("战略深度对话")
+                    .font(EditorialTheme.serif(16, weight: .bold))
+                    .foregroundColor(EditorialTheme.ink)
+            }
             if newContext != nil {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("关闭") {
                         streamTask?.cancel()
                         dismiss()
                     }
+                    .foregroundColor(EditorialTheme.inkSecondary)
                 }
             }
         }
+        .toolbar(.hidden, for: .tabBar)
         .task {
             await initializeConversation()
         }
@@ -125,62 +138,120 @@ struct DiscussionChatView: View {
         }
     }
 
-    private func contextBanner(_ disc: DiscussionDetail) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(disc.sectionTitle)
-                .font(.subheadline.bold())
-                .lineLimit(1)
-            Text("\(disc.reportDate) · \(disc.reportTitle)")
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .lineLimit(1)
+    @ViewBuilder
+    private var contextHeader: some View {
+        let sectionTitle = discussion?.sectionTitle ?? newContext?.sectionTitle ?? ""
+        let subtitle: String = {
+            if let disc = discussion {
+                return disc.reportDate.isEmpty ? disc.reportTitle : "\(disc.reportDate) · \(disc.reportTitle)"
+            }
+            return newContext?.reportTitle ?? ""
+        }()
+
+        if !sectionTitle.isEmpty || !subtitle.isEmpty {
+            HStack(spacing: 10) {
+                Rectangle()
+                    .fill(EditorialTheme.accent)
+                    .frame(width: 3, height: 32)
+                    .cornerRadius(2)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(sectionTitle)
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundColor(EditorialTheme.ink)
+                        .lineLimit(1)
+                    Text(subtitle)
+                        .font(.system(size: 11.5))
+                        .foregroundColor(EditorialTheme.inkMuted)
+                        .lineLimit(1)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(EditorialTheme.surface)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(Color(.secondarySystemBackground))
+    }
+
+    private var quickPromptStrip: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("继续追问")
+                .font(EditorialTheme.mono(10, weight: .bold))
+                .tracking(1.2)
+                .foregroundColor(EditorialTheme.inkMuted)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(quickPrompts, id: \.self) { prompt in
+                        Button {
+                            Haptics.light()
+                            sendMessage(prompt)
+                        } label: {
+                            Text(prompt)
+                                .font(.system(size: 12.5, weight: .medium))
+                                .foregroundColor(EditorialTheme.inkSecondary)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(EditorialTheme.surface)
+                                .clipShape(Capsule())
+                                .overlay(
+                                    Capsule()
+                                        .stroke(EditorialTheme.hairline, lineWidth: 0.75)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+        .padding(.top, 6)
     }
 
     private var inputBar: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            TextField("继续追问或抛出你的业务场景…", text: $inputText, axis: .vertical)
+            TextField("抛出你的业务场景或追问…", text: $inputText, axis: .vertical)
+                .font(.system(size: 15))
+                .foregroundColor(EditorialTheme.ink)
                 .lineLimit(1...5)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 9)
-                .background(Color(.secondarySystemBackground))
-                .cornerRadius(18)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(EditorialTheme.surfaceSubtle)
+                .cornerRadius(20)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                )
                 .disabled(isStreaming)
 
             if isStreaming {
                 Button {
+                    Haptics.light()
                     streamTask?.cancel()
                     isStreaming = false
                 } label: {
                     Image(systemName: "stop.circle.fill")
-                        .font(.system(size: 30))
-                        .foregroundColor(.red)
+                        .font(.system(size: 32))
+                        .foregroundColor(EditorialTheme.danger)
                 }
             } else {
+                let canSend = !inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && discussion != nil
                 Button {
                     let trimmed = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !trimmed.isEmpty else { return }
+                    Haptics.light()
                     inputText = ""
                     sendMessage(trimmed)
                 } label: {
                     Image(systemName: "arrow.up.circle.fill")
-                        .font(.system(size: 30))
-                        .foregroundColor(
-                            inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                            ? .secondary
-                            : .accentColor
-                        )
+                        .font(.system(size: 32))
+                        .foregroundColor(canSend ? EditorialTheme.ink : EditorialTheme.inkMuted.opacity(0.45))
                 }
-                .disabled(inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || discussion == nil)
+                .disabled(!canSend)
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(Color(.systemBackground))
+        .background(EditorialTheme.surface)
     }
 
     private func initializeConversation() async {
@@ -264,7 +335,6 @@ struct DiscussionChatView: View {
                 streamingText = ""
                 isStreaming = false
 
-                // Persist refreshed server copy into offline cache
                 if let updated = try? await store.apiClient.fetchDiscussion(id: discId) {
                     discussion = updated
                     messages = updated.messages
@@ -281,58 +351,68 @@ struct DiscussionChatView: View {
     }
 }
 
-private struct MessageBubble: View {
+private struct EditorialMessageView: View {
     let message: ChatMessage
     var isLiveStreaming: Bool = false
+    var onCopied: (() -> Void)? = nil
 
     @State private var copied = false
 
     var body: some View {
-        HStack {
-            if message.isUser { Spacer(minLength: 42) }
-
-            VStack(alignment: .leading, spacing: 6) {
-                markdownText(message.content)
-                    .font(.body)
-                    .foregroundColor(message.isUser ? .white : .primary)
+        if message.isUser {
+            HStack {
+                Spacer(minLength: 44)
+                Text(message.content)
+                    .font(.system(size: 15))
+                    .foregroundColor(EditorialTheme.paper)
+                    .lineSpacing(4)
                     .textSelection(.enabled)
-
-                if !message.isUser && !isLiveStreaming && !message.content.isEmpty {
-                    HStack {
-                        Spacer()
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 11)
+                    .background(EditorialTheme.ink)
+                    .cornerRadius(16)
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(EditorialTheme.accent)
+                        .frame(width: 6, height: 6)
+                    Text(isLiveStreaming ? "战略顾问 · 思考中" : "战略顾问")
+                        .font(EditorialTheme.mono(10.5, weight: .bold))
+                        .tracking(0.8)
+                        .foregroundColor(EditorialTheme.accent)
+                    Spacer()
+                    if !isLiveStreaming && !message.content.isEmpty {
                         Button {
+                            Haptics.light()
                             UIPasteboard.general.string = message.content
                             copied = true
+                            onCopied?()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                                 copied = false
                             }
                         } label: {
                             Label(copied ? "已复制" : "复制", systemImage: copied ? "checkmark" : "doc.on.doc")
-                                .font(.caption2)
-                                .foregroundColor(.secondary)
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundColor(EditorialTheme.inkMuted)
                         }
                         .buttonStyle(.plain)
                     }
                 }
+
+                Markdown(message.content)
+                    .markdownTheme(.gitHub)
+                    .textSelection(.enabled)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 11)
-            .background(message.isUser ? Color.accentColor : Color(.secondarySystemBackground))
-            .cornerRadius(16)
-
-            if !message.isUser { Spacer(minLength: 18) }
-        }
-    }
-
-    @ViewBuilder
-    private func markdownText(_ content: String) -> some View {
-        if let attr = try? AttributedString(
-            markdown: content,
-            options: AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        ) {
-            Text(attr)
-        } else {
-            Text(content)
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(EditorialTheme.surface)
+            .cornerRadius(14)
+            .overlay(
+                RoundedRectangle(cornerRadius: 14)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.75)
+            )
         }
     }
 }

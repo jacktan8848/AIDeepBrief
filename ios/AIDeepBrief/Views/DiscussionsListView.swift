@@ -16,19 +16,23 @@ struct DiscussionsListView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
+            ZStack {
+                EditorialTheme.paper.ignoresSafeArea()
+
                 if filtered.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "bubble.left.and.bubble.right")
-                            .font(.system(size: 46))
-                            .foregroundColor(.secondary)
-                        Text("还没有深度讨论记录")
-                            .font(.headline)
-                        Text("阅读日报时点击任意「💬 开启深度讨论」按钮，即可随时与你的 AI 战略顾问多轮深聊。")
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
+                    VStack(spacing: 14) {
+                        Image(systemName: "text.bubble")
+                            .font(.system(size: 34, weight: .light))
+                            .foregroundColor(EditorialTheme.inkMuted)
+                        Text("还没有战略对话记录")
+                            .font(EditorialTheme.serif(18, weight: .semibold))
+                            .foregroundColor(EditorialTheme.ink)
+                        Text("阅读内参时点底部「战略深聊」或文中任意讨论按钮，即可随时与你的 AI 战略顾问多轮深聊。")
+                            .font(.system(size: 13.5))
+                            .foregroundColor(EditorialTheme.inkSecondary)
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal, 32)
+                            .lineSpacing(4)
+                            .padding(.horizontal, 36)
                     }
                 } else {
                     List {
@@ -36,26 +40,38 @@ struct DiscussionsListView: View {
                             NavigationLink {
                                 DiscussionChatView(existingDiscussionId: disc.id)
                             } label: {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(disc.title)
-                                        .font(.headline)
-                                        .lineLimit(2)
-                                    Text(disc.reportTitle)
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                        .lineLimit(1)
-                                    HStack {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack(spacing: 6) {
                                         if !disc.reportDate.isEmpty {
                                             Text(disc.reportDate)
+                                                .font(EditorialTheme.mono(11, weight: .semibold))
+                                                .foregroundColor(EditorialTheme.accent)
+                                            Text("·")
+                                                .foregroundColor(EditorialTheme.inkMuted)
                                         }
-                                        Text("· \(disc.messageCount) 条消息")
+                                        Text("\(disc.messageCount) 条对话")
+                                            .font(.system(size: 11.5))
+                                            .foregroundColor(EditorialTheme.inkMuted)
                                         Spacer()
                                     }
-                                    .font(.caption2)
-                                    .foregroundColor(.secondary)
+
+                                    Text(disc.title)
+                                        .font(EditorialTheme.serif(16.5, weight: .semibold))
+                                        .foregroundColor(EditorialTheme.ink)
+                                        .lineLimit(2)
+
+                                    HStack(spacing: 5) {
+                                        Image(systemName: "doc.text")
+                                            .font(.system(size: 10.5))
+                                        Text(disc.reportTitle)
+                                            .lineLimit(1)
+                                    }
+                                    .font(.system(size: 12))
+                                    .foregroundColor(EditorialTheme.inkSecondary)
                                 }
-                                .padding(.vertical, 4)
+                                .padding(.vertical, 6)
                             }
+                            .listRowBackground(EditorialTheme.surface)
                         }
                         .onDelete { offsets in
                             for idx in offsets {
@@ -64,12 +80,20 @@ struct DiscussionsListView: View {
                             }
                         }
                     }
+                    .scrollContentBackground(.hidden)
+                    .refreshable {
+                        await store.refreshDiscussions()
+                    }
                 }
             }
-            .navigationTitle("深度讨论")
-            .searchable(text: $searchText, prompt: "搜索历史讨论")
-            .refreshable {
-                await store.refreshDiscussions()
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $searchText, prompt: "搜索历史战略对话")
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("战略对话")
+                        .font(EditorialTheme.serif(17, weight: .bold))
+                        .foregroundColor(EditorialTheme.ink)
+                }
             }
         }
     }

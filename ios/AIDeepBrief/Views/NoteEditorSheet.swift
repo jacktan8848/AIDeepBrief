@@ -15,43 +15,68 @@ struct NoteEditorSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                if !quote.isEmpty {
-                    Section("高亮摘录") {
-                        Text(quote)
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
-                        Button("移除摘录", role: .destructive) {
-                            quote = ""
-                        }
-                        .font(.caption)
-                    }
-                }
+            ZStack {
+                EditorialTheme.paper.ignoresSafeArea()
 
-                Section("创业灵感 / 批注") {
-                    TextEditor(text: $noteText)
-                        .frame(minHeight: 140)
-                }
+                Form {
+                    if !quote.isEmpty {
+                        Section {
+                            HStack(alignment: .top, spacing: 10) {
+                                Rectangle()
+                                    .fill(EditorialTheme.accent)
+                                    .frame(width: 3)
+                                    .cornerRadius(2)
+                                Text(quote)
+                                    .font(.system(size: 14))
+                                    .foregroundColor(EditorialTheme.inkSecondary)
+                                    .lineSpacing(4)
+                            }
+                            .padding(.vertical, 4)
 
-                if let errorMessage {
-                    Section {
-                        Text(errorMessage)
+                            Button("移除摘录", role: .destructive) {
+                                quote = ""
+                            }
                             .font(.caption)
-                            .foregroundColor(.red)
+                        } header: {
+                            Text("原文摘录")
+                        }
+                        .listRowBackground(EditorialTheme.surface)
+                    }
+
+                    Section {
+                        TextEditor(text: $noteText)
+                            .font(.system(size: 15))
+                            .foregroundColor(EditorialTheme.ink)
+                            .frame(minHeight: 150)
+                            .scrollContentBackground(.hidden)
+                    } header: {
+                        Text("批注与创业灵感")
+                    }
+                    .listRowBackground(EditorialTheme.surface)
+
+                    if let errorMessage {
+                        Section {
+                            Text(errorMessage)
+                                .font(.caption)
+                                .foregroundColor(EditorialTheme.danger)
+                        }
+                        .listRowBackground(EditorialTheme.surface)
                     }
                 }
+                .scrollContentBackground(.hidden)
             }
-            .navigationTitle("记录灵感")
+            .navigationTitle("记录摘录灵感")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("取消") { dismiss() }
+                        .foregroundColor(EditorialTheme.inkSecondary)
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("保存") {
                         Task { await save() }
                     }
-                    .bold()
+                    .fontWeight(.semibold)
                     .disabled(isSaving || (noteText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && quote.isEmpty))
                 }
             }

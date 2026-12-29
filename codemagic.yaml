@@ -13,6 +13,14 @@ workflows:
         script: |
           cd ios
           xcodegen generate
+      - name: Resolve Swift Package dependencies
+        script: |
+          cd ios
+          xcodebuild \
+            -resolvePackageDependencies \
+            -project AIDeepBrief.xcodeproj \
+            -scheme AIDeepBrief \
+            -clonedSourcePackagesDirPath build/SourcePackages
       - name: Build unsigned iOS app
         script: |
           cd ios
@@ -22,10 +30,13 @@ workflows:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            -clonedSourcePackagesDirPath build/SourcePackages \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
+            DEFAULT_SERVER_URL="${APP_SERVER_URL:-}" \
+            DEFAULT_ACCESS_TOKEN="${APP_ACCESS_TOKEN:-}" \
             build
       - name: Package unsigned .ipa
         script: |

@@ -23,8 +23,20 @@ jobs:
         working-directory: ios
         run: xcodegen generate
 
+      - name: Resolve Swift Package dependencies
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -resolvePackageDependencies \
+            -project AIDeepBrief.xcodeproj \
+            -scheme AIDeepBrief \
+            -clonedSourcePackagesDirPath build/SourcePackages
+
       - name: Build unsigned iOS app
         working-directory: ios
+        env:
+          APP_SERVER_URL: ${{ secrets.APP_SERVER_URL }}
+          APP_ACCESS_TOKEN: ${{ secrets.APP_ACCESS_TOKEN }}
         run: |
           xcodebuild \
             -project AIDeepBrief.xcodeproj \
@@ -32,10 +44,13 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            -clonedSourcePackagesDirPath build/SourcePackages \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
+            DEFAULT_SERVER_URL="$APP_SERVER_URL" \
+            DEFAULT_ACCESS_TOKEN="$APP_ACCESS_TOKEN" \
             build
 
       - name: Package unsigned .ipa

@@ -25,7 +25,9 @@ struct ReportReaderView: View {
     }
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .bottom) {
+            EditorialTheme.paper.ignoresSafeArea()
+
             if let htmlURL = localHTMLURL {
                 ReportWebView(
                     fileURL: htmlURL,
@@ -45,73 +47,67 @@ struct ReportReaderView: View {
                     activeDiscussContext = normalized
                 }
                 .ignoresSafeArea(edges: .bottom)
+
+                floatingReaderDock
             } else if isLoadingHTML {
                 VStack(spacing: 12) {
                     ProgressView()
-                    Text("正在加载内参正文…")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .tint(EditorialTheme.accent)
+                    Text("正在排版内参正文…")
+                        .font(.system(size: 14))
+                        .foregroundColor(EditorialTheme.inkSecondary)
                 }
             } else if let error = loadError {
                 VStack(spacing: 14) {
                     Image(systemName: "exclamationmark.triangle")
-                        .font(.largeTitle)
-                        .foregroundColor(.orange)
+                        .font(.system(size: 32, weight: .light))
+                        .foregroundColor(EditorialTheme.accent)
                     Text("无法加载日报正文")
-                        .font(.headline)
+                        .font(EditorialTheme.serif(18, weight: .bold))
+                        .foregroundColor(EditorialTheme.ink)
                     Text(error)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(EditorialTheme.inkSecondary)
                         .multilineTextAlignment(.center)
-                        .padding(.horizontal)
-                    Button("重试") {
+                        .padding(.horizontal, 28)
+                    Button("重试加载") {
                         Task { await loadReport() }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .font(.system(size: 14, weight: .semibold))
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(EditorialTheme.ink)
+                    .foregroundColor(EditorialTheme.paper)
+                    .clipShape(Capsule())
                 }
                 .padding()
             }
         }
-        .navigationTitle(liveReport.issueLabel)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItemGroup(placement: .navigationBarTrailing) {
-                Button {
-                    Task {
-                        pendingQuote = await webController.getSelectedText()
-                        showNoteEditor = true
-                    }
-                } label: {
-                    Image(systemName: "highlighter")
+            ToolbarItem(placement: .principal) {
+                HStack(spacing: 6) {
+                    Text(liveReport.issueLabel)
+                        .font(EditorialTheme.mono(12, weight: .bold))
+                        .foregroundColor(EditorialTheme.accent)
+                    Text("·")
+                        .foregroundColor(EditorialTheme.inkMuted)
+                    Text(liveReport.date)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(EditorialTheme.inkSecondary)
                 }
-
-                Button {
-                    showNotesDrawer = true
-                } label: {
-                    Image(systemName: reportNotes.isEmpty ? "note.text" : "note.text.badge.plus")
-                }
-
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     Task { await store.toggleBookmark(liveReport) }
                 } label: {
                     Image(systemName: liveReport.isBookmarked ? "bookmark.fill" : "bookmark")
-                        .foregroundColor(liveReport.isBookmarked ? .orange : .accentColor)
-                }
-
-                Button {
-                    activeDiscussContext = DiscussContext(
-                        reportDate: liveReport.date,
-                        reportTitle: liveReport.title,
-                        reportFile: liveReport.file,
-                        sectionTitle: "全文深度讨论",
-                        sectionSummary: liveReport.summary,
-                        userQuestion: ""
-                    )
-                } label: {
-                    Image(systemName: "bubble.left.and.text.bubble.right.fill")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundColor(liveReport.isBookmarked ? EditorialTheme.accent : EditorialTheme.ink)
                 }
             }
         }
+        .toolbar(.hidden, for: .tabBar)
         .task {
             await loadReport()
             await store.markAsRead(liveReport)
@@ -140,6 +136,84 @@ struct ReportReaderView: View {
         }
     }
 
+    private var floatingReaderDock: some View {
+        HStack(spacing: 4) {
+            dockButton(icon: "highlighter", label: "摘录") {
+                Haptics.light()
+                Task {
+                    pendingQuote = await webController.getSelectedText()
+                    showNoteEditor = true
+                }
+            }
+
+            dockButton(
+                icon: "note.text",
+                label: reportNotes.isEmpty ? "笔记" : "笔记 \(reportNotes.count)"
+            ) {
+                Haptics.light()
+                showNotesDrawer = true
+            }
+
+            Rectangle()
+                .fill(EditorialTheme.hairline)
+                .frame(width: 1, height: 18)
+                .padding(.horizontal, 4)
+
+            Button {
+                Haptics.light()
+                activeDiscussContext = DiscussContext(
+                    reportDate: liveReport.date,
+                    reportTitle: liveReport.title,
+                    reportFile: liveReport.file,
+                    sectionTitle: "全文深度讨论",
+                    sectionSummary: liveReport.summary,
+                    userQuestion: ""
+                )
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "text.bubble.fill")
+                        .font(.system(size: 13))
+                    Text("战略深聊")
+                        .font(.system(size: 13, weight: .semibold))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 9)
+                .background(EditorialTheme.ink)
+                .foregroundColor(EditorialTheme.paper)
+                .clipShape(Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 7)
+        .background(
+            Capsule()
+                .fill(EditorialTheme.surface.opacity(0.96))
+                .shadow(color: Color.black.opacity(0.12), radius: 18, x: 0, y: 8)
+        )
+        .overlay(
+            Capsule()
+                .stroke(EditorialTheme.hairline, lineWidth: 0.75)
+        )
+        .padding(.bottom, 14)
+    }
+
+    private func dockButton(icon: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: icon)
+                    .font(.system(size: 13, weight: .medium))
+                Text(label)
+                    .font(.system(size: 13, weight: .medium))
+            }
+            .foregroundColor(EditorialTheme.ink)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
     private func loadReport() async {
         isLoadingHTML = true
         loadError = nil
@@ -165,39 +239,52 @@ private struct ReportNotesDrawerView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
+            ZStack {
+                EditorialTheme.paper.ignoresSafeArea()
+
                 if notes.isEmpty {
                     VStack(spacing: 12) {
                         Image(systemName: "highlighter")
-                            .font(.largeTitle)
-                            .foregroundColor(.secondary)
+                            .font(.system(size: 32, weight: .light))
+                            .foregroundColor(EditorialTheme.inkMuted)
                         Text("本期还没有灵感速记")
-                            .foregroundColor(.secondary)
-                        Text("阅读时选中任意句子，点右上角高亮图标即可记录创业灵感。")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(EditorialTheme.serif(17, weight: .semibold))
+                            .foregroundColor(EditorialTheme.ink)
+                        Text("阅读时选中任意句子，点底部「摘录」即可记录想法并自动高亮原文。")
+                            .font(.system(size: 13.5))
+                            .foregroundColor(EditorialTheme.inkSecondary)
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal, 32)
+                            .padding(.horizontal, 36)
                     }
                 } else {
                     List {
                         ForEach(notes) { item in
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 10) {
                                 if !item.quote.isEmpty {
-                                    Text("「\(item.quote)」")
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                        .padding(8)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .background(Color.yellow.opacity(0.16))
-                                        .cornerRadius(8)
+                                    HStack(alignment: .top, spacing: 10) {
+                                        Rectangle()
+                                            .fill(EditorialTheme.accent)
+                                            .frame(width: 3)
+                                            .cornerRadius(2)
+                                        Text(item.quote)
+                                            .font(.system(size: 13.5))
+                                            .foregroundColor(EditorialTheme.inkSecondary)
+                                            .lineSpacing(4)
+                                    }
+                                    .padding(10)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(EditorialTheme.highlightBg)
+                                    .cornerRadius(8)
                                 }
                                 if !item.note.isEmpty {
                                     Text(item.note)
-                                        .font(.body)
+                                        .font(.system(size: 15))
+                                        .foregroundColor(EditorialTheme.ink)
+                                        .lineSpacing(4)
                                 }
                             }
-                            .padding(.vertical, 4)
+                            .padding(.vertical, 6)
+                            .listRowBackground(EditorialTheme.surface)
                         }
                         .onDelete { offsets in
                             for idx in offsets {
@@ -206,6 +293,7 @@ private struct ReportNotesDrawerView: View {
                             }
                         }
                     }
+                    .scrollContentBackground(.hidden)
                 }
             }
             .navigationTitle("本期灵感速记")
@@ -216,6 +304,7 @@ private struct ReportNotesDrawerView: View {
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("记一条") { onAddNote() }
+                        .fontWeight(.semibold)
                 }
             }
         }

@@ -10,26 +10,70 @@ struct NotesAndBookmarksView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                Picker("视图", selection: $segment) {
-                    Text("收藏内参 (\(bookmarkedReports.count))").tag(0)
-                    Text("灵感速记 (\(store.notes.count))").tag(1)
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal)
-                .padding(.vertical, 10)
+            ZStack {
+                EditorialTheme.paper.ignoresSafeArea()
 
-                if segment == 0 {
-                    bookmarksList
-                } else {
-                    notesList
+                VStack(spacing: 0) {
+                    editorialSegmentControl
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 12)
+
+                    EditorialDivider()
+
+                    if segment == 0 {
+                        bookmarksList
+                    } else {
+                        notesList
+                    }
                 }
             }
-            .navigationTitle("收藏与灵感")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("收藏与摘录")
+                        .font(EditorialTheme.serif(17, weight: .bold))
+                        .foregroundColor(EditorialTheme.ink)
+                }
+            }
             .navigationDestination(for: ReportItem.self) { report in
                 ReportReaderView(report: report)
             }
         }
+    }
+
+    private var editorialSegmentControl: some View {
+        HStack(spacing: 0) {
+            segmentButton(title: "收藏内参", count: bookmarkedReports.count, tag: 0)
+            segmentButton(title: "高亮摘录", count: store.notes.count, tag: 1)
+        }
+        .padding(3)
+        .background(EditorialTheme.surfaceSubtle)
+        .cornerRadius(10)
+    }
+
+    private func segmentButton(title: String, count: Int, tag: Int) -> some View {
+        let isSelected = segment == tag
+        return Button {
+            Haptics.selection()
+            withAnimation(.easeInOut(duration: 0.18)) {
+                segment = tag
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Text(title)
+                    .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium))
+                Text("\(count)")
+                    .font(EditorialTheme.mono(11, weight: .bold))
+                    .foregroundColor(isSelected ? EditorialTheme.accent : EditorialTheme.inkMuted)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(isSelected ? EditorialTheme.surface : Color.clear)
+            .foregroundColor(isSelected ? EditorialTheme.ink : EditorialTheme.inkSecondary)
+            .cornerRadius(8)
+            .shadow(color: isSelected ? Color.black.opacity(0.06) : .clear, radius: 4, x: 0, y: 1)
+        }
+        .buttonStyle(.plain)
     }
 
     private var bookmarksList: some View {
@@ -38,39 +82,50 @@ struct NotesAndBookmarksView: View {
                 VStack(spacing: 12) {
                     Spacer()
                     Image(systemName: "bookmark")
-                        .font(.system(size: 44))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 34, weight: .light))
+                        .foregroundColor(EditorialTheme.inkMuted)
                     Text("暂无收藏的内参")
-                        .foregroundColor(.secondary)
+                        .font(EditorialTheme.serif(17, weight: .semibold))
+                        .foregroundColor(EditorialTheme.ink)
+                    Text("长按首页卡片或在阅读页右上角即可收藏值得反复重读的内参。")
+                        .font(.system(size: 13))
+                        .foregroundColor(EditorialTheme.inkSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 36)
                     Spacer()
                 }
             } else {
                 List {
                     ForEach(bookmarkedReports) { report in
                         NavigationLink(value: report) {
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
+                            VStack(alignment: .leading, spacing: 7) {
+                                HStack(spacing: 6) {
                                     Text(report.issueLabel)
-                                        .font(.caption.monospaced().bold())
-                                        .foregroundColor(.accentColor)
+                                        .font(EditorialTheme.mono(11, weight: .bold))
+                                        .foregroundColor(EditorialTheme.accent)
+                                    Text("·")
+                                        .foregroundColor(EditorialTheme.inkMuted)
                                     Text(report.date)
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
+                                        .font(.system(size: 12))
+                                        .foregroundColor(EditorialTheme.inkMuted)
                                 }
                                 Text(report.title)
-                                    .font(.headline)
+                                    .font(EditorialTheme.serif(16.5, weight: .semibold))
+                                    .foregroundColor(EditorialTheme.ink)
                                     .lineLimit(2)
                                 Text(report.summary)
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .font(.system(size: 13))
+                                    .foregroundColor(EditorialTheme.inkSecondary)
                                     .lineLimit(2)
                             }
-                            .padding(.vertical, 4)
+                            .padding(.vertical, 6)
                         }
+                        .listRowBackground(EditorialTheme.surface)
                     }
                 }
+                .scrollContentBackground(.hidden)
                 .refreshable {
-                    await store.refreshAll()
+                    await store.refreshAll(silent: false)
                 }
             }
         }
@@ -82,13 +137,14 @@ struct NotesAndBookmarksView: View {
                 VStack(spacing: 12) {
                     Spacer()
                     Image(systemName: "highlighter")
-                        .font(.system(size: 44))
-                        .foregroundColor(.secondary)
-                    Text("暂无灵感速记")
-                        .foregroundColor(.secondary)
-                    Text("阅读日报时选中精彩段落，点右上角高亮图标即可记录想法。")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 34, weight: .light))
+                        .foregroundColor(EditorialTheme.inkMuted)
+                    Text("暂无高亮摘录")
+                        .font(EditorialTheme.serif(17, weight: .semibold))
+                        .foregroundColor(EditorialTheme.ink)
+                    Text("阅读内参时选中精彩句子，点击底部「摘录」即可保存灵感并在原文高亮。")
+                        .font(.system(size: 13))
+                        .foregroundColor(EditorialTheme.inkSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 36)
                     Spacer()
@@ -96,29 +152,39 @@ struct NotesAndBookmarksView: View {
             } else {
                 List {
                     ForEach(store.notes) { item in
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 10) {
                             if !item.quote.isEmpty {
-                                Text("「\(item.quote)」")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                                    .padding(8)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .background(Color.yellow.opacity(0.16))
-                                    .cornerRadius(8)
+                                HStack(alignment: .top, spacing: 10) {
+                                    Rectangle()
+                                        .fill(EditorialTheme.accent)
+                                        .frame(width: 3)
+                                        .cornerRadius(2)
+                                    Text(item.quote)
+                                        .font(.system(size: 13.5))
+                                        .foregroundColor(EditorialTheme.inkSecondary)
+                                        .lineSpacing(4)
+                                }
+                                .padding(10)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(EditorialTheme.highlightBg)
+                                .cornerRadius(8)
                             }
                             if !item.note.isEmpty {
                                 Text(item.note)
-                                    .font(.body)
+                                    .font(.system(size: 15))
+                                    .foregroundColor(EditorialTheme.ink)
+                                    .lineSpacing(4)
                             }
-                            HStack {
+                            HStack(spacing: 5) {
                                 Image(systemName: "doc.text")
                                 Text(store.reportTitle(for: item.reportFile))
                                     .lineLimit(1)
                             }
-                            .font(.caption2)
-                            .foregroundColor(.secondary)
+                            .font(.system(size: 11.5))
+                            .foregroundColor(EditorialTheme.inkMuted)
                         }
-                        .padding(.vertical, 4)
+                        .padding(.vertical, 6)
+                        .listRowBackground(EditorialTheme.surface)
                     }
                     .onDelete { offsets in
                         for idx in offsets {
@@ -127,8 +193,9 @@ struct NotesAndBookmarksView: View {
                         }
                     }
                 }
+                .scrollContentBackground(.hidden)
                 .refreshable {
-                    await store.refreshAll()
+                    await store.refreshAll(silent: false)
                 }
             }
         }

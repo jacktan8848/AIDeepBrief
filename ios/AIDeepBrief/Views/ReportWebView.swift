@@ -142,8 +142,8 @@ struct ReportWebView: UIViewRepresentable {
           const style = document.createElement('style');
           style.textContent = `
             header.topbar { display: none !important; }
-            body { -webkit-text-size-adjust: 100%; padding-bottom: 40px; }
-            main.container { padding: 14px 14px 48px !important; }
+            body { -webkit-text-size-adjust: 100%; padding-bottom: 96px; }
+            main.container { padding: 14px 16px 96px !important; }
             svg { max-width: 100% !important; height: auto !important; }
             .discuss-input-row { flex-direction: column !important; }
             .discuss-input { width: 100% !important; box-sizing: border-box !important; }
