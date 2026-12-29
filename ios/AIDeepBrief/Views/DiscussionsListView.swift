@@ -22,12 +22,12 @@ struct DiscussionsListView: View {
                 if filtered.isEmpty {
                     VStack(spacing: 14) {
                         Image(systemName: "text.bubble")
-                            .font(.system(size: 34, weight: .light))
+                            .font(.system(size: 32, weight: .light))
                             .foregroundColor(EditorialTheme.inkMuted)
                         Text("还没有战略对话记录")
                             .font(EditorialTheme.serif(18, weight: .semibold))
                             .foregroundColor(EditorialTheme.ink)
-                        Text("阅读内参时点底部「战略深聊」或文中任意讨论按钮，即可随时与你的 AI 战略顾问多轮深聊。")
+                        Text("阅读内参时点底部「战略深聊」，即可随时与你的 AI 战略顾问多轮深聊。")
                             .font(.system(size: 13.5))
                             .foregroundColor(EditorialTheme.inkSecondary)
                             .multilineTextAlignment(.center)
@@ -40,7 +40,7 @@ struct DiscussionsListView: View {
                             NavigationLink {
                                 DiscussionChatView(existingDiscussionId: disc.id)
                             } label: {
-                                VStack(alignment: .leading, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 7) {
                                     HStack(spacing: 6) {
                                         if !disc.reportDate.isEmpty {
                                             Text(disc.reportDate)
@@ -52,26 +52,22 @@ struct DiscussionsListView: View {
                                         Text("\(disc.messageCount) 条对话")
                                             .font(.system(size: 11.5))
                                             .foregroundColor(EditorialTheme.inkMuted)
-                                        Spacer()
                                     }
 
                                     Text(disc.title)
-                                        .font(EditorialTheme.serif(16.5, weight: .semibold))
+                                        .font(EditorialTheme.serif(17, weight: .bold))
                                         .foregroundColor(EditorialTheme.ink)
                                         .lineLimit(2)
 
-                                    HStack(spacing: 5) {
-                                        Image(systemName: "doc.text")
-                                            .font(.system(size: 10.5))
-                                        Text(disc.reportTitle)
-                                            .lineLimit(1)
-                                    }
-                                    .font(.system(size: 12))
-                                    .foregroundColor(EditorialTheme.inkSecondary)
+                                    Text(disc.reportTitle)
+                                        .font(.system(size: 12.5))
+                                        .foregroundColor(EditorialTheme.inkSecondary)
+                                        .lineLimit(1)
                                 }
-                                .padding(.vertical, 6)
+                                .padding(.vertical, 8)
                             }
-                            .listRowBackground(EditorialTheme.surface)
+                            .listRowBackground(EditorialTheme.paper)
+                            .listRowSeparatorTint(EditorialTheme.hairline)
                         }
                         .onDelete { offsets in
                             for idx in offsets {
@@ -80,6 +76,7 @@ struct DiscussionsListView: View {
                             }
                         }
                     }
+                    .listStyle(.plain)
                     .scrollContentBackground(.hidden)
                     .refreshable {
                         await store.refreshDiscussions()

@@ -118,11 +118,13 @@ struct NotesAndBookmarksView: View {
                                     .foregroundColor(EditorialTheme.inkSecondary)
                                     .lineLimit(2)
                             }
-                            .padding(.vertical, 6)
+                            .padding(.vertical, 8)
                         }
-                        .listRowBackground(EditorialTheme.surface)
+                        .listRowBackground(EditorialTheme.paper)
+                        .listRowSeparatorTint(EditorialTheme.hairline)
                     }
                 }
+                .listStyle(.plain)
                 .scrollContentBackground(.hidden)
                 .refreshable {
                     await store.refreshAll(silent: false)
@@ -183,8 +185,9 @@ struct NotesAndBookmarksView: View {
                             .font(.system(size: 11.5))
                             .foregroundColor(EditorialTheme.inkMuted)
                         }
-                        .padding(.vertical, 6)
-                        .listRowBackground(EditorialTheme.surface)
+                        .padding(.vertical, 8)
+                        .listRowBackground(EditorialTheme.paper)
+                        .listRowSeparatorTint(EditorialTheme.hairline)
                     }
                     .onDelete { offsets in
                         for idx in offsets {
@@ -193,6 +196,7 @@ struct NotesAndBookmarksView: View {
                         }
                     }
                 }
+                .listStyle(.plain)
                 .scrollContentBackground(.hidden)
                 .refreshable {
                     await store.refreshAll(silent: false)

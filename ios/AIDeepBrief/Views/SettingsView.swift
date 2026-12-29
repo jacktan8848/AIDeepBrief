@@ -249,7 +249,7 @@ struct SettingsView: View {
                             Text("版本")
                                 .foregroundColor(EditorialTheme.ink)
                             Spacer()
-                            Text("v2.0.0 · Editorial Edition")
+                            Text("v3.0.0 · Editorial Edition")
                                 .font(EditorialTheme.mono(12, weight: .medium))
                                 .foregroundColor(EditorialTheme.inkMuted)
                         }

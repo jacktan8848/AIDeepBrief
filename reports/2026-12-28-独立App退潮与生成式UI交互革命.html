@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NO.005｜独立 AI 应用大退潮：当软件躲进聊天框，界面和流量怎么重新分？ · AI 深度思考</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    window.REPORT_META = {
+      date: "2026-12-28",
+      title: "独立 AI 应用大退潮：当软件躲进聊天框，App 时代的界面和流量怎么重新分？",
+      file: "reports/2026-12-28-独立App退潮与生成式UI交互革命.html",
+      summary: "2026 年 12 月 14 日同一天，OpenAI 把 Chat 和 Work 合并，Anthropic 关掉独立站点 Claude Design 并收编 Claude Science，加上此前仅活了 292 天的 ChatGPT Atlas 关停，独立单点 AI 应用迎来大退潮。另一边，谷歌 A2UI、MCP Apps 和 AG-UI 拼出了“按需现拼界面”的新标准，ChatGPT 更是把广告变成了直接在聊天框里答疑的“品牌销售”。当独立 App 退场、界面可以随用随拼，软件×设计团队真正值钱的不再是“多画一屏页面”，而是把客户能力打包成可嵌入组件、品牌对话顾问，以及防翻车的混合式交互。"
+    };
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge" style="background:#181715;border:1px solid #3a342c;" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="8,4 15,8 15,16 8,20 3,16 3,8" stroke="#E29D48" stroke-width="2" fill="none"/><polygon points="16,4 21,8 21,16 16,20 11,16 11,8" stroke="#F5F2EC" stroke-width="2" fill="none"/></svg></span>
+        <span>← 返回总览</span>
+      </a>
+      <div class="topbar-actions">
+        <span id="bridge-status" class="status-pill">
+          <span class="status-dot"></span><span>检测服务中…</span>
+        </span>
+        <button id="theme-toggle" class="icon-btn" type="button">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Report Header -->
+    <header class="report-header">
+      <div class="meta-row">
+        <span class="issue-num">NO.005</span>
+        <span>2026-12-28</span>
+        <span>·</span>
+        <span>本期视角：AI 交互与商业入口洗牌</span>
+        <span>·</span>
+        <span>预计阅读 8 分钟</span>
+      </div>
+      <div class="meta-row" style="margin-bottom: 16px;">
+        <span class="tag">交互革命</span>
+        <span class="tag">生成式UI</span>
+        <span class="tag">超级入口</span>
+        <span class="tag">品牌对话代理</span>
+        <span class="tag">创业切口</span>
+      </div>
+      <h1 class="report-title">独立 AI 应用大退潮：当软件躲进聊天框，App 时代的界面和流量怎么重新分？</h1>
+      <p class="report-subtitle">
+        2026 年 12 月 14 日同一天，<strong>OpenAI</strong> 把 Chat 和 Work 揉成了一个入口，<strong>Anthropic</strong> 亲手关掉独立站点 Claude Design 并收编了 Claude Science。加上独立 AI 浏览器集体退场、<strong>“按需现拼界面”</strong>的底层标准跑通，以及 ChatGPT 把广告做成直接答疑的<strong>品牌对话销售</strong>，一件大事已经藏不住了：<strong>软件正在从“人去点开的独立 App”，退化成“藏在超级入口里的临时交互卡片”。</strong>
+      </p>
+      <div class="header-cta">
+        <span style="font-size: 13px; color: var(--ink-muted);">想结合这场入口洗牌，聊聊软件×设计团队下一单该怎么卖？</span>
+        <button
+          type="button"
+          class="btn-discuss"
+          data-discuss
+          data-section-title="全文深聊：独立 App 退潮后，软件×设计团队该靠什么赚钱？"
+          data-section-summary="围绕 2026 年 12 月 OpenAI 合并 Chat/Work、Anthropic 关停 Claude Design 与收编 Claude Science、ChatGPT Atlas 292 天关停、A2UI 1.0/MCP Apps/AG-UI 生成式 UI 标准、Sponsored Agents 广告换代，以及防反噬混合式交互，探讨软件×设计创业者的新切口。"
+        >💬 开启全文深聊</button>
+      </div>
+    </header>
+
+    <!-- Stat Strip -->
+    <div class="stat-strip">
+      <div class="stat-card">
+        <div class="stat-num">292 天</div>
+        <div class="stat-label">OpenAI 独立浏览器 Atlas 从高调发布到关停的真实寿命</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12 亿</div>
+        <div class="stat-label">ChatGPT 每周活跃用户（叠加 1 亿+ 付费订阅，年化收入逼近 500 亿美元）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30 亿美元</div>
+        <div class="stat-label">ChatGPT 启动不到一年的广告年化势头，正借 Aleph 铺向 44 个市场</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2027.01</div>
+        <div class="stat-label">OpenAI 彻底下架传统点击竞价，全面切换“按成交结果”智能出价</div>
+      </div>
+    </div>
+
+    <!-- 4-Step Loop Navigator -->
+    <nav class="loop-strip" aria-label="文章脉络">
+      <a class="loop-step" href="#sec-1">
+        <div class="loop-step-num">01</div>
+        <div class="loop-step-label">巨头同日砍 App</div>
+      </a>
+      <a class="loop-step" href="#sec-2">
+        <div class="loop-step-num">02</div>
+        <div class="loop-step-label">未来一两年怎么变</div>
+      </a>
+      <a class="loop-step" href="#sec-3">
+        <div class="loop-step-num">03</div>
+        <div class="loop-step-label">扒开表象看分钱</div>
+      </a>
+      <a class="loop-step" href="#sec-4">
+        <div class="loop-step-num">04</div>
+        <div class="loop-step-label">创业者怎么下手</div>
+      </a>
+    </nav>
+
+    <!-- Executive Summary -->
+    <section class="tldr-box">
+      <div class="tldr-label">30 秒先看结论</div>
+      <ul>
+        <li><strong>单点独立 AI 应用正在被“大收编”</strong>：12 月 14 日，OpenAI 把 Chat 和 Work 合成一个框，Anthropic 同日关停 <code>claude.ai/design</code> 并把 Claude Science 塞回主客户端；早先号称“Chrome 杀手”的 ChatGPT Atlas 也只活了 <strong>292 天</strong>就关门退回插件。用户懒得再为 AI 多装一个浏览器、多切一个 App——<strong>一个大入口吃掉十个小应用</strong>已成定局。</li>
+        <li><strong>纯聊天框到头了，“按需现拼界面”跑通了行业标准</strong>：以前让大模型裸写网页代码，动不动样式崩掉还带安全漏洞；现在行业拼出了三层标准——底层连数据（MCP）、中间传实时状态（AG-UI）、顶层按白名单积木或安全沙箱现拼卡片（A2UI 1.0 / MCP Apps）。以后界面不再是程序员提前写死的死页面，而是<strong>按你当下的话，现搭现用的安全微界面</strong>。</li>
+        <li><strong>广告变成“品牌销售”，但乱变的界面会把人逼疯</strong>：ChatGPT 靠 <strong>12 亿周活</strong>和 <strong>30 亿美元</strong>年化广告势头，把跳转官网的蓝字广告升级成了对话内直接答疑的 <strong>Sponsored Agents</strong>，明年 1 月还要全面切到“按结果出价”。但记住：界面天天乱变会毁掉老用户的肌肉记忆，代理乱点还有被网页暗箭劫持的风险——<strong>“稳住骨架 + 局部动态拼卡 + 关键动作人工确认”</strong>，才是软件×设计团队最稳的饭碗。</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section class="section" id="sec-1">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 · 巨头同日砍 App</div>
+          <h2>同一天两家大厂自砍独立应用：为什么用户连多点一个标签页都嫌烦？</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="01 现场信号：OpenAI 与 Anthropic 同日收编独立应用说明了什么？"
+          data-section-summary="2026年12月14日OpenAI合并Chat/Work、Anthropic关停claude.ai/design并收编Claude Science；叠加此前ChatGPT Atlas仅活292天关停、Arc转向Dia并入Atlassian，用户拒绝再为AI切换应用，转向统一超级入口。"
+        >💬 聊聊这几个信号</button>
+      </div>
+
+      <p>
+        过去两年，AI 产品圈最顺手的创业剧本叫“一个场景做一个独立 App”——写代码的开一个、画图的开一个、搞科研的开一个、查资料的干脆再装个独立 AI 浏览器。但到了 2026 年 12 月，这个剧本被硅谷两家老大亲手撕了个粉碎。
+      </p>
+      <p>
+        <strong>2026 年 12 月 14 日</strong>同一天，两家最核心的 AI 公司默契地干了同一件事：做减法。<strong>OpenAI</strong> 正式把 ChatGPT 里原本分开的 <strong>Chat 和 Work 标签页合二为一</strong>——你不用在开口前先纠结“今天我是来闲聊还是来干活的”，随手问两句自动走不限额的 <em>Instant</em> 轻量档，碰到硬活就在同一条对话里自动升档推理、调云文件、跑网页，高级任务和 Codex 共用一个额度池。就在同一天，<strong>Anthropic</strong> 关掉了独立站点 <code>claude.ai/design</code>（<strong>Claude Design</strong>），12 月中旬又把独立的 <strong>Claude Science</strong> 收编进主客户端，变成了聊天里随手能开的原生作品卡片和插件开关；企业端顺手加上了自动选模型（<em>Auto</em>）和跨软件实时语音监听。
+      </p>
+      <p>
+        把镜头往回拉半年，这场退潮更扎眼。曾经吹得震天响的“AI 浏览器革命”已经洗牌完毕：OpenAI 2025 年 10 月高调推出的独立浏览器 <strong>ChatGPT Atlas</strong>，满打满算只活了 <strong>292 天</strong>，2026 年 8 月 9 日就正式关停，乖乖退回桌面客户端和 Chrome 插件；一度红极一时的交互明星 <strong>Arc</strong> 也放缓了独立步子，转向新产品 <em>Dia</em> 并走进了 Atlassian 体系。最后稳稳留在大众电脑里的，反而是<strong>直接在老 Chrome 里缝进 Gemini 自动浏览（<em>auto browse</em>）、在 Edge 里缝进 Copilot</strong> 的“原位升级派”，以及只死磕重度资料研究、甘心做专业垂直工具的少数狠人（比如 <strong>Perplexity Comet</strong>）。
+      </p>
+      <p>
+        再看看你我每天用电脑的真实体感，变化也肉眼可见：第一，<strong>大家都看吐了“文字墙”</strong>——谁也不想打 200 字提示词，换回三大段密密麻麻的字，最后还得自己把数字抄进表格里筛；第二，<strong>在 ChatGPT 免费层和 Go 层买东西</strong>，弹出来的早不是把你踢去陌生官网的广告链接，而是带 <em>“Ask [brand] a question”</em> 按钮的<strong>品牌对话销售</strong>——不跳出窗口，直接问尺码、库存、参数和售后；第三，在 Google 搜索的 <strong>AI Mode</strong> 里订餐，选人数、忌口、时间段全在现拼出来的交互卡片里点完，以前“点进点评/官网 → 填表 → 提交”那四步跳转，直接蒸发了。
+      </p>
+
+      <div class="insight-card">
+        <div class="insight-card-head">
+          <span class="insight-title">一个反直觉的教训：连巨头合并入口，都会把老用户惹毛</span>
+          <button
+            type="button"
+            class="btn-discuss subtle"
+            data-discuss
+            data-section-title="合并反噬：为什么 ChatGPT 合并 Chat 和 Work 反而引来重度用户吐槽？"
+            data-section-summary="OpenAI合并Chat/Work并打通共享额度池后，重度用户抱怨更快撞上限流墙、原来的导航和编辑习惯被打乱。简化入口的同时，怎么保住专业用户的掌控感？"
+          >💬 聊一聊这个坑</button>
+        </div>
+        <p>OpenAI 把 Chat 和 Work 合并后，社区里骂声一点不少：<strong>共享额度池让重度用户更快撞上限流墙</strong>，原本顺手的导航节奏和改提示词的习惯全被打乱了。这给所有做 AI 产品的人提了个醒：<strong>按钮可以藏，但“花了多少额度、点哪能回去、现在什么状态”绝不能一起糊掉。</strong> 好的交互从来不是把界面删成一张白纸，而是把高频动作变短，把让人心里踏实的控制权留明。</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section" id="sec-2">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 · 未来一两年怎么变</div>
+          <h2>告别“聊天侧边栏”：三股力量正在重写软件的长相</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="02 趋势判断：生成式 UI 协议、超级入口分化与设计工具洗牌"
+          data-section-summary="未来6-24个月三大变化：1) MCP + AG-UI + A2UI 1.0/MCP Apps 跑通安全生成式 UI；2) 海外宿主吞并与国内豆包/通义千问/腾讯元宝三极并进；3) Figma Make、Canva、Adobe 三分设计生产链。"
+        >💬 讨论这三个趋势</button>
+      </div>
+
+      <p>
+        如果说 2023–2025 年流行的是“给老软件贴一个紫色渐变聊天侧边栏”，那接下来 <strong>6–24 个月</strong>，软件形态会沿着三条很硬的主线彻底换代：<strong>按需现拼界面的标准合龙、大入口和小工具重新分工，以及“画静态设计稿”彻底退出历史舞台</strong>。
+      </p>
+
+      <!-- SVG FIGURE 1: GenUI 3-Layer Protocol Stack -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 1｜人机交互四代演进，以及“按需现拼界面”的三层新标准</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人机交互四代演进与生成式UI三层协议栈">
+            <rect x="0" y="0" width="760" height="326" rx="10" fill="#faf8f5" />
+            <defs>
+              <marker id="arr-g1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716c" />
+              </marker>
+              <marker id="arr-p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f" />
+              </marker>
+            </defs>
+
+            <!-- Top Strip: 4 Generations -->
+            <text x="20" y="26" font-size="12" font-weight="700" fill="#78716c">A. 四代交互：从“人背菜单适应软件”，变成“软件按你的话现拼界面”</text>
+
+            <rect x="20" y="38" width="122" height="44" rx="7" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="81" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#44403c">命令行时代</text>
+            <text x="81" y="73" text-anchor="middle" font-size="10" fill="#78716c">人死记硬背指令</text>
+            <line x1="142" y1="60" x2="158" y2="60" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr-g1)" />
+
+            <rect x="162" y="38" width="126" height="44" rx="7" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="225" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#44403c">图形界面 / App</text>
+            <text x="225" y="73" text-anchor="middle" font-size="10" fill="#78716c">写死的菜单和页面</text>
+            <line x1="288" y1="60" x2="304" y2="60" stroke="#78716c" stroke-width="1.3" marker-end="url(#arr-g1)" />
+
+            <rect x="308" y="38" width="150" height="44" rx="7" fill="#fee2e2" stroke="#fca5a5" stroke-dasharray="4 3" />
+            <text x="383" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">纯聊天框过渡期</text>
+            <text x="383" y="73" text-anchor="middle" font-size="10" fill="#b91c1c">满屏文字墙 · 难筛难改</text>
+            <line x1="458" y1="60" x2="474" y2="60" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr-p1)" />
+
+            <rect x="478" y="38" width="262" height="44" rx="7" fill="#1e3a5f" />
+            <text x="609" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">标准化的“生成式 UI”时代</text>
+            <text x="609" y="73" text-anchor="middle" font-size="10" fill="#dbeafe">按意图现搭安全卡片，点完即走</text>
+
+            <line x1="20" y1="98" x2="740" y2="98" stroke="#e5dfd5" stroke-width="1" stroke-dasharray="5 4" />
+
+            <!-- Bottom: 3-Layer Stack -->
+            <text x="20" y="122" font-size="12" font-weight="700" fill="#1e3a5f">B. 怎么做到不崩又安全？行业拼出的三层协作标准（告别 AI 裸写网页代码）</text>
+
+            <!-- Layer 3: Presentation -->
+            <rect x="20" y="136" width="110" height="72" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.2" />
+            <text x="75" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">顶层 · 画出来</text>
+            <text x="75" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">安全渲染层</text>
+            <text x="75" y="196" text-anchor="middle" font-size="10" fill="#44403c">给人看和点</text>
+
+            <rect x="142" y="136" width="292" height="72" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+            <text x="288" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">A2UI 1.0（谷歌开源 · 积木白名单）</text>
+            <text x="288" y="177" text-anchor="middle" font-size="11" fill="#14532d">AI 只发轻图纸，客户端用自家白名单组件拼</text>
+            <text x="288" y="195" text-anchor="middle" font-size="10" fill="#166534">适合自有 App 原生体验 · 支持卡片内直接查数</text>
+
+            <rect x="448" y="136" width="292" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="594" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">MCP Apps（开源基金会 · 隔离小窗）</text>
+            <text x="594" y="177" text-anchor="middle" font-size="11" fill="#78350f">服务端吐出交互微应用，放进隔离沙箱运行</text>
+            <text x="594" y="195" text-anchor="middle" font-size="10" fill="#92400e">写一次，直接分发进 ChatGPT / Claude 等大入口</text>
+
+            <!-- Bidirectional arrows -->
+            <line x1="288" y1="208" x2="288" y2="224" stroke="#1e3a5f" stroke-width="1.4" marker-end="url(#arr-p1)" marker-start="url(#arr-p1)" />
+            <line x1="594" y1="208" x2="594" y2="224" stroke="#1e3a5f" stroke-width="1.4" marker-end="url(#arr-p1)" marker-start="url(#arr-p1)" />
+
+            <!-- Layer 2: Transport -->
+            <rect x="20" y="226" width="110" height="40" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.2" />
+            <text x="75" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">中层 · 传消息</text>
+            <text x="75" y="259" text-anchor="middle" font-size="10" fill="#44403c">实时对讲机</text>
+
+            <rect x="142" y="226" width="598" height="40" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.3" />
+            <text x="441" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">AG-UI（实时双向事件通道 · 兼容 HTTP / SSE / WebSocket）</text>
+            <text x="441" y="259" text-anchor="middle" font-size="10" fill="#44403c">把 AI 的干活进度、界面局部更新、用户的点击动作实时双向传通</text>
+
+            <line x1="441" y1="266" x2="441" y2="278" stroke="#1e3a5f" stroke-width="1.4" marker-end="url(#arr-p1)" marker-start="url(#arr-p1)" />
+
+            <!-- Layer 1: Tool/Context -->
+            <rect x="20" y="280" width="110" height="36" rx="8" fill="#f3efe9" stroke="#78716c" stroke-width="1.2" />
+            <text x="75" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">底层 · 连数据</text>
+            <text x="75" y="310" text-anchor="middle" font-size="10" fill="#57534e">无状态规范</text>
+
+            <rect x="142" y="280" width="598" height="36" rx="8" fill="#ffffff" stroke="#d4cbbd" stroke-width="1.2" />
+            <text x="441" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">MCP 核心层（帮 AI 统一接通数据库、ERP、SaaS 接口与企业权限 · 2026 年中已升级为无状态架构）</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：A2UI 1.0 适合“自己家 App 里的高一致原生体验”（Atlassian、Alation、Bloomberg、字节跳动 Lynx 都在试），MCP Apps 适合“跨 ChatGPT/Claude 等外部大入口分发”，AG-UI 负责在中间把两边实时串起来。
+        </figcaption>
+      </figure>
+
+      <h3>变化 1：“组件库”不再只是设计师的画册，成了 AI 干活时的“安全红线”</h3>
+      <p>
+        早两年大家做“AI 自动生成界面”，说白了就是让大模型现场写一段 HTML 或 React 代码吐给浏览器——Demo 看着炫，一上线全是坑：按钮歪了、品牌色跑了，甚至可能带出跨站脚本漏洞。谷歌开源的 <strong>A2UI 1.0（Apache 2.0 协议）</strong>换了个聪明的思路，像给 AI 发了一套<strong>“白名单乐高图纸”</strong>：客户端提前规定好“我家里只有这 30 种合规按钮、表格和卡片”，AI 绝不自己写代码，只发一张轻量 JSON 清单说“拼这几块”。敏感数据留在服务端不给模型看，打开外链这类敏感动作必须挂上人工确认锁（<code>requiresUserActivation</code>），卡片里还能通过双向调用（<code>callRendererFunction</code> / <code>callAgentFunction</code>）直接查库存、改筛选，不用每次点一下都重新跟聊天框废话。
+      </p>
+      <p>
+        另一边，由 Anthropic、Block、OpenAI 发起、托管在 Linux 基金会旗下 <strong>AAIF（智能体 AI 基金会）</strong>、并获 Google、Microsoft、AWS、Cloudflare 背书的 <strong>MCP 生态</strong>也补上了最后一块拼图：<strong>MCP 核心规范在 2026 年 7 月 28 日升级为更容易大规模部署的无状态架构</strong>，配套的 <strong>MCP Apps</strong> 则像一个<strong>“隔离小窗口”</strong>——软件把自己的微界面打包成 <code>ui://</code> 卡片，丢进宿主的隔离 iframe 沙箱里跑。中间再架上负责传实时进度和点击事件的<strong>“对讲机” AG-UI 协议</strong>，一套生产级标准就合龙了。说白了：<strong>以后企业软件可以没有独立 App 的壳，但不能没有一套能被大入口直接调用的 A2UI 组件包或 MCP 微应用。</strong>
+      </p>
+
+      <h3>变化 2：中外超级入口走出两条路，小工具要么扎深、要么嵌进去</h3>
+      <p>
+        把海外和国内放在同一张桌子看，路线分化非常清晰。海外是<strong>大模型公司跟浏览器/操作系统巨头硬碰硬</strong>：OpenAI 和 Anthropic 把零散应用全收进主入口，Chrome 原生塞进 Gemini 自动浏览，苹果继续靠端侧 Apple Intelligence 和跨应用调度（App Intents）护盘。国内则是<strong>豆包、通义千问、腾讯元宝</strong>背靠各自集团底盘，走出三极格局：
+      </p>
+      <ul>
+        <li><strong>豆包（字节跳动）</strong>：靠大众体量和普惠免费守住 C 端高频入口，同时打通剪映、即梦这套多模态创作矩阵，稳吃泛内容和日常助手心智。</li>
+        <li><strong>通义千问（阿里巴巴）</strong>：背靠 Qwen 底座，深度绑进电商、本地生活、高德地图和钉钉办公，主打一个<strong>“跨场景替你把事办成”</strong>的任务型大入口。</li>
+        <li><strong>腾讯元宝（腾讯）</strong>：不盲目砸钱买孤立流量，而是贴着微信社交关系链、公众号/视频号内容库和搜一搜走，拼的是<strong>“就在你每天待的地方顺手用”</strong>的高留存。</li>
+      </ul>
+
+      <!-- SVG FIGURE 2: Product Surface Quadrant -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 2｜2026 年底 AI 产品“合龙与分化”地图：谁在退场，谁在吃肉？</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI产品合龙与分化地图">
+            <rect x="0" y="0" width="760" height="360" rx="10" fill="#faf8f5" />
+            <!-- Quadrants -->
+            <rect x="78" y="34" width="322" height="140" fill="#fef3c7" fill-opacity="0.5" stroke="#e5dfd5" />
+            <rect x="400" y="34" width="322" height="140" fill="#dcfce7" fill-opacity="0.55" stroke="#e5dfd5" />
+            <rect x="78" y="174" width="322" height="140" fill="#fee2e2" fill-opacity="0.5" stroke="#e5dfd5" />
+            <rect x="400" y="174" width="322" height="140" fill="#eef3f8" fill-opacity="0.7" stroke="#e5dfd5" />
+
+            <!-- Axes -->
+            <line x1="78" y1="174" x2="722" y2="174" stroke="#78716c" stroke-width="1.5" />
+            <line x1="400" y1="34" x2="400" y2="314" stroke="#78716c" stroke-width="1.5" />
+
+            <!-- Axis Labels -->
+            <text x="400" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">▲ 嵌进大入口 / 按协议分发（不逼用户换习惯）</text>
+            <text x="400" y="336" text-anchor="middle" font-size="12" font-weight="600" fill="#78716c">▼ 独立单点 App（要求用户新装软件、切标签页）</text>
+            <text x="26" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#78716c" transform="rotate(-90 26 174)">写死的静态页面 / 传统软件</text>
+            <text x="742" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d" transform="rotate(90 742 174)">按意图现拼界面 / 智能体代办</text>
+
+            <!-- Q1 Bottom-Left: Legacy Danger -->
+            <text x="96" y="200" font-size="13" font-weight="700" fill="#991b1b">① 正在失血：传统单功能工具 / 静态网站</text>
+            <text x="96" y="224" font-size="11.5" fill="#7f1d1d">• 靠固定表单、SEO 跳转和死菜单拉客</text>
+            <text x="96" y="244" font-size="11.5" fill="#7f1d1d">• 纯信息页面被 AI 搜索摘要直接截胡</text>
+            <text x="96" y="264" font-size="11.5" fill="#7f1d1d">• 例：同质化小 SaaS、常规展示型官网</text>
+            <text x="96" y="294" font-size="11" font-weight="600" fill="#b91c1c">风险：大门没人进了，退化成后台数据管子</text>
+
+            <!-- Q2 Top-Left: Transitional -->
+            <text x="96" y="60" font-size="13" font-weight="700" fill="#92400e">② 过渡卡位：老软件里“外挂 AI 助手”</text>
+            <text x="96" y="84" font-size="11.5" fill="#78350f">• 在原有工具里贴侧边栏、做模板生成</text>
+            <text x="96" y="104" font-size="11.5" fill="#78350f">• 靠老用户惯性留存，但底座还没大改</text>
+            <text x="96" y="124" font-size="11.5" fill="#78350f">• 例：Canva Magic Studio、Adobe Firefly</text>
+            <text x="96" y="152" font-size="11" font-weight="600" fill="#b45309">趋势：正往右侧可编排智能画布靠拢</text>
+
+            <!-- Q3 Bottom-Right: Consolidating / Vertical Specialists -->
+            <text x="418" y="200" font-size="13" font-weight="700" fill="#1e3a5f">③ 残酷洗牌：通用 AI 壳退场 vs 专业工作台存活</text>
+            <text x="418" y="224" font-size="11.5" fill="#7f1d1d">• 退潮：ChatGPT Atlas（292天关停）、Arc 转向 Dia</text>
+            <text x="418" y="244" font-size="11.5" fill="#7f1d1d">• 收编：claude.ai/design 关停、Claude Science 并入</text>
+            <text x="418" y="264" font-size="11.5" fill="#1e3a5f">• 突围：Perplexity Comet、Figma Make（重度垂类）</text>
+            <text x="418" y="294" font-size="11" font-weight="600" fill="#1e3a5f">底线：必须攥着别人抄不走的深度工作流</text>
+
+            <!-- Q4 Top-Right: Winning Frontier -->
+            <text x="418" y="60" font-size="13" font-weight="700" fill="#166534">④ 真正的新蓝海：超级入口 + 可嵌入组件</text>
+            <text x="418" y="84" font-size="11.5" fill="#14532d">• 海外大入口：ChatGPT 合体版、Chrome 自动浏览</text>
+            <text x="418" y="104" font-size="11.5" fill="#14532d">• 国内三极：豆包 / 通义千问 / 腾讯元宝生态</text>
+            <text x="418" y="124" font-size="11.5" fill="#14532d">• 小团队机会：MCP Apps、A2UI 组件包、</text>
+            <text x="418" y="140" font-size="11.5" font-weight="700" fill="#166534">  品牌对话销售 &amp; 防反噬混合式界面</text>
+
+            <!-- Arrow from Bottom-Right to Top-Right -->
+            <path d="M 684 206 C 708 188, 708 160, 684 142" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-p1)" />
+            <rect x="650" y="164" width="60" height="20" rx="10" fill="#15803d" />
+            <text x="680" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">收编合龙</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：2026 年最贵的一堂课就是“别再造一个逼用户养成新习惯的通用 AI 壳”。小团队要么扎进 ③ 做重度专业工作台，要么顺势站进 ④，给各大超级入口供组件、供对话体验。
+        </figcaption>
+      </figure>
+
+      <h3>变化 3：设计工具三分天下，“画静态切图”彻底不值钱了</h3>
+      <p>
+        做设计的人感受最深：<strong>Figma Make</strong> 已经把专业产品设计从“连线静态图”直接推到了带真实 React/TypeScript/Tailwind 状态的可交互原型；<strong>Canva Magic Studio</strong> 死守营销海报、多尺寸自适应和非设计师的效率盘；<strong>Adobe Firefly</strong> 则退守版权干净的商业素材底层。再加上 v0、Lovable、Cursor 遍地开花，<strong>“把一个页面画出来”的成本几乎归零了。</strong>以后真正能收高价的，不是画得多快，而是<strong>想清楚哪一块必须钉死不变、哪一块该让 AI 现场拼出来，并把整套设计规范变成 AI 能直接调用的安全组件库。</strong>
+      </p>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section" id="sec-3">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 · 扒开表象看分钱</div>
+          <h2>从“买点击落地页”到“雇品牌对话销售”：互联网 20 年的分钱规矩变了</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="03 底层逻辑：分发权上收、Sponsored Agents 与防反噬 UX"
+          data-section-summary="拆解三大底层变化：1) 品牌失去独立门面房，退化为无头接口+轻卡片；2) OpenAI用Sponsored Agents和Target CPA重写广告分钱逻辑；3) 概率型界面必须守住肌肉记忆、数据可信和防间接提示注入三条底线。"
+        >💬 聊聊这笔分钱账</button>
+      </div>
+
+      <p>
+        抛开发布会的热闹，这场交互换代背后其实就三本硬账。它们不只改了设计师怎么画图，更直接改写了互联网过去二十年“买流量 → 跳官网 → 留表单”的赚钱链条。
+      </p>
+
+      <h3>第一本账：门面房没了，软件拆成“后台干活 + 临时卡片”</h3>
+      <p>
+        在 PC 网站和手机 App 时代，品牌都有自己的“临街门面房”（官网或独立 App）——客人只要进门，就能看到你精心排的导航栏、大促海报和私域弹窗。可到了 AI 时代，<strong>用户把“逛街、比价、填表”全交给了超级入口</strong>，以前独立站着的企业软件和消费品牌，被迫拆成两半：后台只剩干活的接口（业内叫无头 API），前台只剩按需弹出来的轻量交互卡片（A2UI 或 MCP App）。<strong>谁握着每天 10 亿人聊天的窗口，谁就收走了过路费；其他玩家必须学会在“没有独立门面房”的情况下，依然凭专业质感和顺滑转化留住客人。</strong>
+      </p>
+
+      <h3>第二本账：广告不再是“蓝字链接”，变成了聊天框里的“品牌金牌销售”</h3>
+      <p>
+        2026 年底最值得盯紧的商业信号，藏在 OpenAI 的广告账本里。ChatGPT 现在跑出了 <strong>12 亿周活</strong>、<strong>1 亿+ 付费用户</strong>，整体年化收入逼近 <strong>500 亿美元</strong>（企业端占了一半多），而才开了不到一年的广告业务已经冲上了 <strong>30 亿美元年化</strong>的势头。<strong>2026 年 11 月 12 日</strong>，OpenAI 干脆和 <strong>Aleph</strong> 签了独家代理，一口气把 ChatGPT 广告推向 <strong>44 个国家/市场</strong>（拉美 14、欧亚 16、中东非洲 10、亚太 4 含中国香港）。
+      </p>
+      <p>
+        真正让广告圈睡不着觉的，不是它多卖了几个展示位，而是交互直接换代了——<strong>Sponsored Agents（品牌对话销售）</strong>。在免费的 Free 和 Go 层（Plus、Pro、Team、Enterprise 继续无广告），品牌方只要在广告后台的 <em>Agent builder</em> 里导入品牌语气指南、常见问题和实时商品清单（支持 CSV / URL / SFTP），就能把一条死广告变成一个<strong>守规矩、懂货的双向对话销售</strong>。用户点一下 <em>“Ask [brand] a question”</em>，就在原窗口里聊完需求、挑好商品——哪怕不花钱投广告，企业也能把这个销售链接直接嵌进邮件、社媒或官网。更狠的一刀紧跟在后面：<strong>OpenAI 已经宣布 2027 年 1 月初彻底下架旧版按点击上限出价（Max Bid / Max CPC，API 1 月 1 日弃用，存量投放 1 月 4 日当周迁移），全面转向按目标成交成本（Target CPA / Target CPC）智能出价。</strong>
+      </p>
+
+      <!-- SVG FIGURE 3: Value Chain Shift from Search Ads to Sponsored Agents -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 3｜获客链条换代：从“买点击跳官网”到“聊天框里直接成交”</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="获客链条从传统搜索广告到品牌对话销售对比图">
+            <rect x="0" y="0" width="760" height="264" rx="10" fill="#faf8f5" />
+            <defs>
+              <marker id="arr-g3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#78716c" />
+              </marker>
+              <marker id="arr-p3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f" />
+              </marker>
+            </defs>
+
+            <!-- Legacy Funnel -->
+            <text x="20" y="28" font-size="12.5" font-weight="700" fill="#78716c">老路子：买关键词跳官网（跳出率极高 · 静态落地页正在失血）</text>
+
+            <rect x="20" y="42" width="152" height="58" rx="8" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="96" y="66" text-anchor="middle" font-size="12.5" font-weight="600" fill="#44403c">竞价买关键词</text>
+            <text x="96" y="84" text-anchor="middle" font-size="10.5" fill="#78716c">只认字面词，不懂上下文</text>
+            <line x1="172" y1="71" x2="196" y2="71" stroke="#78716c" stroke-width="1.4" marker-end="url(#arr-g3)" />
+
+            <rect x="200" y="42" width="156" height="58" rx="8" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="278" y="66" text-anchor="middle" font-size="12.5" font-weight="600" fill="#44403c">单向蓝字广告</text>
+            <text x="278" y="84" text-anchor="middle" font-size="10.5" fill="#78716c">一把把人踢去陌生网站</text>
+            <line x1="356" y1="71" x2="380" y2="71" stroke="#78716c" stroke-width="1.4" marker-end="url(#arr-g3)" />
+
+            <rect x="384" y="42" width="174" height="58" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-dasharray="4 3" />
+            <text x="471" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">官网落地页 / 长表单</text>
+            <text x="471" y="84" text-anchor="middle" font-size="10.5" fill="#b91c1c">做起来贵 · 客人看两秒就关</text>
+            <line x1="558" y1="71" x2="582" y2="71" stroke="#78716c" stroke-width="1.4" marker-end="url(#arr-g3)" />
+
+            <rect x="586" y="42" width="154" height="58" rx="8" fill="#f3efe9" stroke="#d4cbbd" />
+            <text x="663" y="66" text-anchor="middle" font-size="12.5" font-weight="600" fill="#44403c">人工客服再追单</text>
+            <text x="663" y="84" text-anchor="middle" font-size="10.5" fill="#78716c">回复慢 · 意向早凉了</text>
+
+            <!-- Divider -->
+            <line x1="20" y1="124" x2="740" y2="124" stroke="#e5dfd5" stroke-width="1" stroke-dasharray="6 4" />
+
+            <!-- New Funnel -->
+            <text x="20" y="150" font-size="12.5" font-weight="700" fill="#1e3a5f">新闭环：对话里直接成交（2027 年 1 月起全面切换“按结果出价”）</text>
+
+            <rect x="20" y="164" width="158" height="78" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.4" />
+            <text x="99" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">读懂多轮聊天需求</text>
+            <text x="99" y="207" text-anchor="middle" font-size="10.5" fill="#44403c">预算、尺码、禁忌全知道</text>
+            <text x="99" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">（仅免费 / Go 层出现）</text>
+            <line x1="178" y1="203" x2="198" y2="203" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr-p3)" />
+
+            <rect x="202" y="164" width="180" height="78" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="292" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">品牌销售原地答疑</text>
+            <text x="292" y="207" text-anchor="middle" font-size="10.5" fill="#78350f">带品牌语气 · 守规矩不胡吹</text>
+            <text x="292" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">★ 新一代“活落地页”</text>
+            <line x1="382" y1="203" x2="402" y2="203" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr-p3)" />
+
+            <rect x="406" y="164" width="168" height="78" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.4" />
+            <text x="490" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">直连实时商品清单</text>
+            <text x="490" y="207" text-anchor="middle" font-size="10.5" fill="#44403c">现查库存、规格和报价</text>
+            <text x="490" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">CSV / URL / SFTP 自动同步</text>
+            <line x1="574" y1="203" x2="594" y2="203" stroke="#1e3a5f" stroke-width="1.6" marker-end="url(#arr-p3)" />
+
+            <rect x="598" y="164" width="142" height="78" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+            <text x="669" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">按成交结果计费</text>
+            <text x="669" y="207" text-anchor="middle" font-size="10.5" fill="#14532d">Target CPA / CPC</text>
+            <text x="669" y="226" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">高意向直通下单 / 预约</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：以前营销外包靠“画主视觉 + 做活动 H5”吃饭；未来 1–2 年，出海和国内品牌最急着买的新基建，会变成“结构化商品清单 + 品牌对话销售 + 交互式转化卡片”。
+        </figcaption>
+      </figure>
+
+      <h3>第三本账：越聪明的界面越怕乱变——三个防翻车底线</h3>
+      <p>
+        不过这里必须泼一盆冷水：<strong>“生成式 UI”绝不等于“每次打开界面都长得不一样”。</strong> 行业里踩过的坑已经很清楚了：第一，<strong>毁掉肌肉记忆</strong>——老员工每天闭着眼点“右上角第三个按钮”，AI 要是天天给他重排桌面，效率不升反降；第二，<strong>信任一戳就破</strong>——AI 说话自带概率，用户要是分不清屏幕上哪个数来自真实数据库、哪个数是模型瞎编的，转身就卸载；第三，<strong>防网页里的暗箭（业内叫间接提示注入，Indirect Prompt Injection）</strong>——当 AI 帮人读网页、填单、点确认时，黑客只要在网页角落藏几句人眼看不见的指令，就能把代理拐跑去干坏事。
+      </p>
+      <p>
+        所以真正能上生产环境的 AI 界面，一定长成这套黄金结构：<strong>稳住不变的骨架（导航和常用锚点钉死）+ 局部按需拼卡（受白名单约束的微界面）+ 三道信任保险（把握度标清楚、花钱/外跳必须人点确认、代理干的活能一键撤回）。</strong> 这恰恰是光靠模型盲生永远做不出来、必须靠老道的产品设计与前端工程联手打磨的深水区。
+      </p>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section" id="sec-4">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 · 创业者怎么下手</div>
+          <h2>别再做第 101 个独立 AI 壳：软件×设计团队顺手可切的 4 个高毛利位置</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="04 落地打法：软件×设计团队切入生成式 UI 与对话入口的 4 条路"
+          data-section-summary="4个务实切口：1) 卖 MCP App + A2UI 可嵌入组件包；2) 做品牌对话销售与结构化商品清单改造（兼顾国内生态卡片）；3) 把防反噬混合式 UI 做成高溢价审计与交付标准；4) 内部 2 周跑通一个带用量透明面板的 AG-UI 样板。"
+        >💬 聊聊怎么落地</button>
+      </div>
+
+      <p>
+        站在软件开发×设计创业团队的视角，独立 App 退潮看似抢走了“帮客户做官网和小程序”的老生意，实际上是提前把<strong>未来 2–3 年客户迟早要掏钱的新采购清单</strong>摊在了桌上。不用去跟大厂拼算力，也别再造套壳浏览器，下面 4 个切口，小团队就能做出高毛利：
+      </p>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <div>
+            <span class="action-meta">打法 01 · 最适合先做样板</span>
+            <h4>把“画静态页面”升级成卖「可嵌入组件包（MCP App + A2UI）」</h4>
+            <p>下次见 B2B 软件、数据工具或消费服务客户，别再只问“要不要做个后台和 H5”，直接提新方案：<strong>“帮你把核心查询、配置和报价流程，封装成一套标准的 MCP App 沙箱微应用和 A2UI 白名单组件。”</strong> 客户花一次钱，既能嵌进自家 Web/App，也能直接分发进 ChatGPT、Claude 或企业内部 AI 入口——客单价和门槛瞬间甩开普通建站外包两档。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="打法01：怎么低成本做出首个 MCP App / A2UI 样板卖给客户？"
+              data-section-summary="软件×设计小团队如何挑一个典型业务流做成可演示的 MCP App / A2UI 样本，并向客户讲清“一次封装、多入口分发”的账怎么算？"
+            >💬 聊聊这个打法</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">打法 02 · 切出海与消费品牌</span>
+            <h4>推出「品牌对话销售 + 结构化商品清单」焕新包</h4>
+            <p>2027 年 1 月 OpenAI 切到按结果出价、又借 Aleph 铺开 44 国市场，大批出海品牌和 SaaS 手里的静态落地页马上就不灵了。你们可以直接打包一条很应景的新业务：<strong>帮客户梳理实时商品/服务清单（Feed）+ 设计品牌说话语气和安全护栏 + 搭好高转化问答路径与转人工兜底 + 配上交互卡片</strong>；国内客户则顺手对标豆包、通义千问和腾讯元宝的服务卡片化改造。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="打法02：品牌对话销售（Sponsored Agent）与国内生态卡片怎么做？"
+              data-section-summary="如何切入出海客户的 ChatGPT Business Agent 代搭建与优化，并把这套能力复用到国内通义千问/元宝/豆包的消费和本地服务客户上？"
+            >💬 聊聊这个打法</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">打法 03 · 守住设计溢价</span>
+            <h4>立一套「防翻车混合式 UI」验收标准，卖审美更卖踏实感</h4>
+            <p>大家都在怕 AI 界面乱变、怕代理点错按钮，干脆把这份焦虑做成你们的独家设计规范和审计服务：帮客户划清<strong>哪些导航和核心状态绝不能乱动（护住肌肉记忆）</strong>、<strong>哪些结果适合动态拼卡片</strong>，并把<strong>“把握度提示、高风险动作强制确认门（<code>requiresUserActivation</code>）、一键撤回、防暗箭内容隔离”</strong>写进交付验收单。这是 Figma Make 和 v0 永远替不了的高级判断。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="打法03：防反噬混合式 UI 验收清单怎么包装成高溢价服务？"
+              data-section-summary="如何把肌肉记忆保护、确定性锚点、置信标注、人工确认门和一键撤回，整理成客户一眼看懂、愿意额外付钱的 AI 交互设计规范？"
+            >💬 聊聊这个打法</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">打法 04 · 2 周内部练兵</span>
+            <h4>抽 2 个人，两周跑通一套「设计规范 → 实时动态卡片」内部样板</h4>
+            <p>别等客户开口了才现学协议。抽 1 位审美在线又敢碰代码的设计师，配 1 位全栈工程师，用两周空档把<strong>“设计规范（Token）→ 白名单组件清单 → AG-UI 实时状态流 → 用量与额度透明面板”</strong>跑通成公司自己的演示样板（先拿自家售前诊断或项目看板练手就行）。顺便吸取 ChatGPT 统一额度池惹毛用户的教训——<strong>你们交付的每个 AI 产品，默认带上清清楚楚的用量和降级提醒。</strong></p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="打法04：2 周内部样板脚手架怎么搭，怎么带设计师转型？"
+              data-section-summary="小团队如何用两周搭出可现场给客户演示的“设计规范 → A2UI/AG-UI 动态卡片 → 用量透明面板”最小样板，并推动设计师向懂工程的 Design Engineer 升级？"
+            >💬 聊聊这个打法</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-card" style="margin-top: 28px;">
+        <div class="insight-card-head">
+          <span class="insight-title">最后一句大实话：当“画页面”免费了，真正值钱的是克制与秩序</span>
+          <button
+            type="button"
+            class="btn-discuss subtle"
+            data-discuss
+            data-section-title="收尾深聊：生成式 UI 时代，人类设计师和工程师不可替代的价值在哪？"
+            data-section-summary="当界面可以一秒拼出来，软件×设计公司该如何从“画页面的外包”重新定位为“设计边界、秩序与信任感”的伙伴？"
+          >💬 展开深聊</button>
+        </div>
+        <p>过去十年，好的软件与设计团队靠“把复杂系统画成漂亮页面”吃饭；未来十年，任何页面模型一秒钟就能现拼出来。<strong>当页面多到不要钱，真正稀缺的反而是克制和秩序——知道什么该悄悄丢给后台代理办完，什么必须钉死在用户的肌肉记忆里，以及在最关键的那一步，让人安心地看一眼、点下去，还能随时撤回。</strong> 这就是独立 App 退潮之后，精品软件×设计团队最体面、也最稳当的新船票。</p>
+      </div>
+    </section>
+
+    <!-- Bottom Interactive Discussion Panel -->
+    <section class="discuss-panel">
+      <h3>看完有什么想法？直接开个窗口聊聊</h3>
+      <p>点下面按钮，会在 Antigravity 的「AI 深度思考」项目里自动开一个新窗口，带入今天这篇文章的内容，接着帮你拆解具体问题。</p>
+      <div class="discuss-input-row">
+        <input
+          id="custom-question"
+          class="discuss-input"
+          type="text"
+          placeholder="（可选）输入你最想聊的一句话，比如：我们现有老客户里，哪一类最适合先推 MCP App 或品牌对话销售改造？"
+        />
+        <button
+          type="button"
+          class="btn-discuss"
+          data-discuss
+          data-question-input="custom-question"
+          data-section-title="定制深聊：结合我司客户找生成式 UI 与对话入口的切口"
+          data-section-summary="基于 NO.005 期文章《独立 AI 应用大退潮：当软件躲进聊天框，App 时代的界面和流量怎么重新分？》，结合用户的具体问题深入拆解。"
+        >💬 发起讨论窗口</button>
+      </div>
+    </section>
+
+    <div class="sources-box">
+      <strong>本期参考的公开信息（2026 年 12 月核验）：</strong>
+      <ul>
+        <li><strong>超级入口合并与独立应用收编</strong>：<strong>OpenAI</strong> 于 <strong>2026 年 12 月 14 日</strong>将 ChatGPT 内的 <em>Chat</em> 与 <em>Work</em> 标签页合二为一并整合共享额度池（含不计额度的 <em>Instant</em> 轻量档）；<strong>Anthropic</strong> 同日关闭独立站点 <code>claude.ai/design</code>，并于 12 月中旬将独立应用 <em>Claude Science</em> 收编进主客户端，企业端推出 <em>Auto</em> 自动路由与跨应用实时语音监听。</li>
+        <li><strong>AI 浏览器洗牌</strong>：<strong>OpenAI ChatGPT Atlas</strong>（2025 年 10 月发布）仅存续 <strong>292 天</strong>，于 <strong>2026 年 8 月 9 日</strong>关停并退回桌面端与 Chrome 插件；<strong>Arc</strong> 转向 <em>Dia</em> 并并入 Atlassian 体系；<strong>Google Chrome</strong> 内嵌 Gemini <em>auto browse</em> 与 <strong>Microsoft Edge</strong> 内嵌 Copilot 成主流，<strong>Perplexity Comet</strong> 聚焦垂直研究型浏览器。</li>
+        <li><strong>生成式 UI 三层协议栈</strong>：谷歌开源 <strong>A2UI 1.0（Apache 2.0）</strong>（支持 React / Angular / Lit / Flutter / SwiftUI，双向 RPC <code>callRendererFunction</code> / <code>callAgentFunction</code>，<code>requiresUserActivation</code> 确认锁，获 Atlassian / Alation / Bloomberg / ByteDance Lynx 等探索）；Linux 基金会旗下 <strong>AAIF（Agentic AI Foundation）</strong> 托管的 <strong>MCP</strong>（<code>2026-07-28</code> 无状态核心规范演进）及 <strong>MCP Apps</strong>（<code>ui://</code> 隔离 iframe 沙箱微应用）；<strong>AG-UI</strong> 实时双向事件传输层（HTTP / SSE / WebSocket）。</li>
+        <li><strong>商业模式与国内格局</strong>：ChatGPT 达 <strong>12 亿周活（WAU）</strong>、<strong>1 亿+ 付费用户</strong>、整体年化收入逼近 <strong>500 亿美元</strong>（企业过半）、广告业务跑出 <strong>30 亿美元年化势头</strong>；<strong>2026 年 11 月 12 日</strong>宣布与 <strong>Aleph</strong> 独家合作推向 <strong>44 个国家/市场</strong>；推出 <strong>Sponsored Agents / Business Agents</strong>（<em>“Ask [brand] a question”</em> 与 Ads Manager Feed/Agent builder），并将在 <strong>2027 年 1 月初</strong>弃用 Max Bid / Max CPC、全面转向 Target CPA / Target CPC；国内呈<strong>豆包 / 通义千问 / 腾讯元宝</strong>三极超级入口格局。</li>
+        <li><strong>设计工具与交互风险</strong>：<strong>Figma Make</strong>（设计直连 React/TS/Tailwind 交互原型）、<strong>Canva Magic Studio</strong>（营销与模板效率）、<strong>Adobe Firefly</strong>（商用版权多媒介资产底座）；代理式交互面临间接提示注入（Indirect Prompt Injection）与过度动态化破坏肌肉记忆等核心挑战。</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

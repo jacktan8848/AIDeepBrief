@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NO.006｜AI 走出屏幕，撞进核电站、工厂和银行柜台 · AI 深度思考</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    window.REPORT_META = {
+      date: "2026-12-29",
+      title: "AI 走出屏幕，撞进核电站、工厂和银行柜台：越难啃的传统行业，藏着越不卷的机会",
+      file: "reports/2026-12-29-重资产产业AI重构与三大新蓝海.html",
+      summary: "2026 年 12 月，亚马逊跑去签 20 年核电长协、银行紧急通知下班拔 U 盾、Databricks 改卖金融“业务字典”、制造业供应链 AI 渗透率却连 5% 都不到。AI 正在离开纯屏幕世界，撞进电表、行话和合规红线构成的现实世界；对软件×设计创业者来说，不用去建核电站，最值钱的位置其实是“帮一线老员工看懂、敢用 AI 的最后 1 公里”。"
+    };
+  </script>
+  <style>
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.55;
+      min-width: 600px;
+    }
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table th {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      white-space: nowrap;
+    }
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    .data-table td strong {
+      color: var(--ink);
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    @media (max-width: 720px) {
+      .stat-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge" style="background:#181715;border:1px solid #3a342c;" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polygon points="8,4 15,8 15,16 8,20 3,16 3,8" stroke="#E29D48" stroke-width="2" fill="none"/>
+            <polygon points="16,4 21,8 21,16 16,20 11,16 11,8" stroke="#F5F2EC" stroke-width="2" fill="none"/>
+          </svg>
+        </span>
+        <span>← 返回总览</span>
+      </a>
+      <div class="topbar-actions">
+        <span id="bridge-status" class="status-pill">
+          <span class="status-dot"></span><span>检测服务中…</span>
+        </span>
+        <button id="theme-toggle" class="icon-btn" type="button">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Report Header -->
+    <header class="report-header">
+      <div class="meta-row">
+        <span class="issue-num">NO.006</span>
+        <span>2026-12-29</span>
+        <span>·</span>
+        <span>本期视角：传统重行业的 AI 机会</span>
+        <span>·</span>
+        <span>预计阅读 8 分钟</span>
+      </div>
+      <div class="meta-row" style="margin-bottom: 16px;">
+        <span class="tag">传统行业</span>
+        <span class="tag">AI落地</span>
+        <span class="tag">业务字典</span>
+        <span class="tag">能源与制造</span>
+        <span class="tag">创业切口</span>
+      </div>
+      <h1 class="report-title">AI 走出屏幕，撞进核电站、工厂和银行柜台：越难啃的传统行业，藏着越不卷的机会</h1>
+      <p class="report-subtitle">
+        2026 年最后一周，AI 圈真正有意思的新闻，早就不是“谁家聊天机器人又多会写诗”了，而是<strong>亚马逊跑去包核电站、国内银行急着让财务下班拔 U 盾、炼油厂用 AI 每半小时调一次全厂参数</strong>。当屏幕里的套壳生意卷成红海，AI 正一头扎进最重、最传统、规矩最多的实体行业——而最难啃的地方，往往恰恰是最不拥挤的蓝海。
+      </p>
+      <div class="header-cta">
+        <span style="font-size: 13px; color: var(--ink-muted);">想聊聊你们团队可以顺手切进哪个传统行业？</span>
+        <button
+          type="button"
+          class="btn-discuss"
+          data-discuss
+          data-section-title="全文深聊：AI 走进传统重行业，小团队怎么切？"
+          data-section-summary="围绕 2026 年 12 月核电直供、金融业务字典、制造供应链不足5%渗透率、沃尔玛导购与银行U盾警报等真实案例，探讨软件×设计创业团队如何切入“帮一线看懂、敢用 AI 的最后 1 公里”。"
+        >💬 开启全文深聊</button>
+      </div>
+    </header>
+
+    <!-- 4-Step Loop Navigator -->
+    <nav class="loop-strip" aria-label="文章脉络">
+      <a class="loop-step" href="#sec-1">
+        <div class="loop-step-num">01</div>
+        <div class="loop-step-label">四个真实切面</div>
+      </a>
+      <a class="loop-step" href="#sec-2">
+        <div class="loop-step-num">02</div>
+        <div class="loop-step-label">未来一两年怎么走</div>
+      </a>
+      <a class="loop-step" href="#sec-3">
+        <div class="loop-step-num">03</div>
+        <div class="loop-step-label">扒开表象看本质</div>
+      </a>
+      <a class="loop-step" href="#sec-4">
+        <div class="loop-step-num">04</div>
+        <div class="loop-step-label">创业者怎么下手</div>
+      </a>
+    </nav>
+
+    <!-- Executive Summary -->
+    <section class="tldr-box">
+      <div class="tldr-label">30 秒先看结论</div>
+      <ul>
+        <li><strong>AI 开始拼“电表”了</strong>：亚马逊刚签下 20 年核电直供（1,872 兆瓦，够一两百万户家庭用），国家能源局敲定 93 个“AI+能源”试点。以后限制 AI 发展的不再只是芯片和算法，而是<strong>内存、钱和电</strong>。</li>
+        <li><strong>大模型本身越来越像自来水，真正值钱的是“行业字典”</strong>：81% 的大企业已经同时用 3 家以上大模型，谁便宜用谁。现在大厂抢的是<strong>“把老员工脑子里的行话和规矩整理给 AI 看”</strong>的能力——比如制造业供应链 AI 渗透率连 5% 都不到，谁啃下来谁吃肉。</li>
+        <li><strong>大家喜欢 AI 干活，但绝不敢把钥匙全交给它</strong>：沃尔玛的 AI 导购让顾客多花 40% 的钱，却没人敢让它直接刷卡；银行年底甚至发通知让财务“离岗拔 U 盾”防 AI 攻击。所以真正好卖的产品，不是“全自动黑盒”，而是<strong>“AI 先干九成活 + 界面清清楚楚 + 人最后点一下确认”</strong>——这正好是软件×设计团队的主场。</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section class="section" id="sec-1">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 · 四个真实切面</div>
+          <h2>2026 年底，AI 为什么突然扎堆跑进核电站、工厂和银行柜台？</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="01 真实切面：AI 为什么集体扎进传统重行业"
+          data-section-summary="12 月四大真实事件：亚马逊签核电与国家能源局93个试点、Databricks卖金融业务字典与Cognite工业软件破10亿美元、制造业供应链AI渗透不足5%与创新药进入临床三期、沃尔玛AI导购+40%与银行紧急通知拔U盾。"
+        >💬 聊聊这几个案例</button>
+      </div>
+
+      <p>
+        如果你平时只刷硅谷科技圈的新闻，可能会觉得 2026 年底的 AI 无非是“聊天框又变好看了”“写代码又快了一点”。但只要把视线挪到真实世界，看看 12 月中下旬发生的几件事，你会发现画风完全变了：<strong>AI 正在走出轻飘飘的屏幕，一头撞进最重、最传统、规矩也最多的实体生意里。</strong>
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-num">1,872 MW</div>
+          <div class="stat-label">亚马逊包下核电站 20 年直供电（还打算再建小型核反应堆）</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">81%</div>
+          <div class="stat-label">大企业已经同时用 3 家以上大模型，不再吊死在一棵树上</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">&lt; 5%</div>
+          <div class="stat-label">中国制造业“供应链”用上 AI 的比例（而车间生产已经 62.3%）</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">+40%</div>
+          <div class="stat-label">用了沃尔玛 AI 导购的顾客，单笔多花的钱</div>
+        </div>
+      </div>
+
+      <p>
+        <strong>切面一｜能源和工厂：以前是“买算力”，现在直接“包电厂、管机器”。</strong>
+        12 月，亚马逊在宾夕法尼亚州直接跟核电站签了 20 年长约，锁死 <strong>1,872 兆瓦</strong>的稳定电力（相当于一两座中等城市的用电量），还顺手启动了小型模块化核反应堆（SMR，你可以理解成能像搭积木一样建在数据中心旁边的迷你核电站）的可行性研究。国内这边，国家能源局一口气批了 <strong>93 个“AI+能源”试点</strong>，让 AI 去预测风光发电量、调度电网甚至帮煤矿做决策；中石油云南石化更直接，把 5 年攒下的 10 亿条设备数据喂给模型，每 30 分钟自动帮全厂 17 套大装置算一遍最优参数。AI 不再只是吃电怪兽，它开始反过来管电厂和炼油厂了。
+      </p>
+
+      <p>
+        <strong>切面二｜金融和重工软件：不再拼“谁的模型聪明”，改卖“行业老师傅的字典”。</strong>
+        12 月 10 日，数据巨头 <strong>Databricks</strong> 给金融业推了一套新东西（官方叫 <em>Genie for Industries</em>），一口气覆盖风控、反洗钱、投研等 5 个场景。有意思的是，它卖的根本不是新大模型，而是<strong>一套整理好的“金融业务字典”</strong>（业内常叫“领域本体 Ontology”）——里面装的是银行标准财务口径、行业考题，以及接通标普、穆迪等权威数据的实时通道。无独有偶，工业软件公司 <strong>Cognite</strong> 12 月发的新版本，让 AI 在绝对安全的“只读沙箱”里直接看懂工厂管道图纸和现场照片，还能用对话直接变出 3D 设备视图和现成报告，帮客户省下和赚回的价值已经过了 <strong>10 亿美元</strong>。
+      </p>
+
+      <p>
+        <strong>切面三｜制造和制药：炫技结束了，现在只看“能不能真省钱、过临床”。</strong>
+        《2026 中国制造业 AI 场景应用白皮书》摸底了 167 个真实案例，结果挺扎心：车间生产环节的 AI 普及率已经到了 <strong>62.3%</strong>（比如云南白药工厂把调参从 20 分钟压到 1 分钟，不良率降了 40%），但<strong>真正能跨部门做决策的 AI 助手只占 3%</strong>，而<strong>供应链环节的 AI 渗透率甚至不到 5%</strong>——妥妥的一片大空白。医药圈也一样，全球已经有 200 多条 AI 参与研发的新药进入临床，英矽智能的药推到了临床三期，国内创新药出海交易额前 11 个月破了 <strong>1,688 亿美元</strong>，全国医保影像云也存了近 <strong>4.4 亿条</strong>。现在没人关心你的算法跑分多高，只关心药能不能过审、医保认不认账。
+      </p>
+
+      <p>
+        <strong>切面四｜零售、出行和银行：现实世界的“摩擦力”藏不住了。</strong>
+        今年欧美圣诞季，AI 帮零售商多拉了 130% 的流量，沃尔玛的 AI 导购 <em>Sparky</em> 让顾客单笔多花 40%——但调研发现，超过一半人爱用 AI 查资料、比价格，却<strong>极少有人敢让 AI 直接帮自己刷卡付款</strong>。另一边，小马智行联手 Uber 准备把无人车开进德国柏林，央视总台刚发布了用 AI 自动指挥多机位机械臂的智能演播室；但硬币的背面也很刺激：德国最高法院把 AI 训练数据的版权官司推给了欧盟法院裁决，而就在 12 月 25 日前后，国内多家大银行紧急通知企业客户：<strong>“财务人员离开工位，立刻把银企直联 U 盾拔下来！”</strong>——因为黑客已经开始用 AI 工具定向攻击企业网银了。
+      </p>
+
+      <div class="insight-card">
+        <div class="insight-card-head">
+          <span class="insight-title">一个扎心的对比：以前赚“屏幕差价”，现在啃“现实麻烦”</span>
+          <button
+            type="button"
+            class="btn-discuss subtle"
+            data-discuss
+            data-section-title="为什么屏幕里的套壳生意越来越难赚，传统行业的麻烦反而值钱？"
+            data-section-summary="纯屏幕上的修图、写文案最容易做出惊艳 Demo，但也最快被大模型巨头一次更新碾平；而传统行业的数据孤岛、隐性规矩和安全红线，恰恰挡住了巨头顺手通吃。"
+          >💬 聊一聊这个判断</button>
+        </div>
+        <p>过去三年，大家挤破头在屏幕里做套壳、做修图、做写文案，Demo 看着很炫，结果大厂一个免费更新就把你碾平了。2026 年底的信号再清楚不过：<strong>真正能收高价、且大厂懒得派人驻场去啃的订单，全藏在那些“有老数据、有死规矩、错不起”的实体行业里。</strong></p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section" id="sec-2">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 · 未来一两年怎么走</div>
+          <h2>画一张地图：哪些赛道已经挤爆了，哪些还空着？</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="02 趋势地图：未来 1-2 年四个很确定的变化"
+          data-section-summary="通过象限图对比六大行业的门槛和赚钱进度，拆解未来 1-2 年四个确定趋势：抢电、行业字典取代裸模型、科研从拼生成到拼筛选、半自动人机协作成为主流。"
+        >💬 讨论这个趋势</button>
+      </div>
+
+      <p>
+        把上面这些行业按“门槛有多高”和“现在赚没赚到钱”画在一张图里，局面一下子就清楚了——左下角已经卷成红海，而右下角虚线框里，正是<strong>“需求很痛、但还没几个人做”</strong>的空地。
+      </p>
+
+      <!-- SVG FIGURE 1: Industry Restructuring Matrix -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 1｜2026 年底各行业 AI 落地地图（门槛高低 × 赚钱进度）</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026年底各行业AI落地地图">
+            <rect x="2" y="2" width="756" height="396" rx="10" fill="#fcfbf8" stroke="#e5dfd5" />
+
+            <!-- Quadrant backgrounds -->
+            <rect x="84" y="42" width="316" height="148" fill="#eef3f8" fill-opacity="0.72" stroke="#d4cbbd" />
+            <rect x="400" y="42" width="316" height="148" fill="#dcfce7" fill-opacity="0.62" stroke="#d4cbbd" />
+            <rect x="84" y="190" width="316" height="148" fill="#fee2e2" fill-opacity="0.52" stroke="#d4cbbd" />
+            <rect x="400" y="190" width="316" height="148" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 3" />
+
+            <!-- Axis lines -->
+            <line x1="84" y1="190" x2="716" y2="190" stroke="#78716c" stroke-width="1.5" />
+            <line x1="400" y1="42" x2="400" y2="338" stroke="#78716c" stroke-width="1.5" />
+
+            <!-- Axis Titles -->
+            <text x="400" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">▲ 已经跑通赚钱 / 省钱效果非常明显</text>
+            <text x="400" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#78716c">▼ 还在早期 / 渗透率低（或正在被淘汰）</text>
+            <text x="30" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#78716c" transform="rotate(-90 30 190)">门槛低（纯屏幕、容错高）</text>
+            <text x="738" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309" transform="rotate(90 738 190)">门槛高（重设备、重规矩、错不起）</text>
+
+            <!-- Quadrant Headers -->
+            <text x="98" y="62" font-size="12" font-weight="700" fill="#1e3a5f">① 跑得快，但越来越挤</text>
+            <text x="414" y="62" font-size="12" font-weight="700" fill="#166534">② 门槛高，大厂已经跑出回报</text>
+            <text x="98" y="210" font-size="12" font-weight="700" fill="#991b1b">③ 危险红海，容易被巨头顺手吃掉</text>
+            <text x="414" y="210" font-size="12" font-weight="700" fill="#92400e">④ ★ 真正的蓝海（普及率还不到 5%–10%）</text>
+
+            <!-- Nodes: Q1 Top-Left -->
+            <circle cx="176" cy="100" r="10" fill="#1e3a5f" />
+            <text x="176" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">传媒 / 短剧</text>
+            <text x="176" y="139" text-anchor="middle" font-size="10.5" fill="#57534e">央视智能演播室 · 降本快</text>
+
+            <circle cx="298" cy="112" r="11" fill="#2563eb" />
+            <text x="298" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">零售 AI 导购</text>
+            <text x="298" y="151" text-anchor="middle" font-size="10.5" fill="#57534e">沃尔玛客单价 +40%</text>
+
+            <circle cx="348" cy="166" r="9" fill="#475569" />
+            <text x="290" y="170" text-anchor="end" font-size="11.5" font-weight="700" fill="#1c1917">法务看合同 (87%)</text>
+
+            <!-- Nodes: Q3 Bottom-Left -->
+            <circle cx="188" cy="264" r="11" fill="#b91c1c" />
+            <text x="188" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">纯套壳聊天 / 写文案</text>
+            <text x="188" y="304" text-anchor="middle" font-size="10.5" fill="#991b1b">谁都能做 · 利润见底</text>
+
+            <circle cx="318" cy="290" r="9" fill="#dc2626" />
+            <text x="318" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7f1d1d">全自动“代付”助手</text>
+            <text x="318" y="328" text-anchor="middle" font-size="10.5" fill="#991b1b">大家还不敢把钱包交出去</text>
+
+            <!-- Nodes: Q2 Top-Right -->
+            <circle cx="500" cy="106" r="12" fill="#15803d" />
+            <text x="500" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">金融风控字典</text>
+            <text x="500" y="146" text-anchor="middle" font-size="10.5" fill="#166534">Databricks 5大场景 · 留痕审计</text>
+
+            <circle cx="634" cy="112" r="13" fill="#15803d" />
+            <text x="634" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">车间生产 (62.3%)</text>
+            <text x="634" y="153" text-anchor="middle" font-size="10.5" fill="#166534">质检调参为主 · 云南白药等</text>
+
+            <!-- Nodes: Q4 Bottom-Right (BLUE OCEAN!) -->
+            <circle cx="484" cy="242" r="12" fill="#b45309" />
+            <text x="484" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">供应链 AI 助手</text>
+            <text x="484" y="280" text-anchor="middle" font-size="10.5" fill="#92400e">不到5%普及 · 回报率公认最高</text>
+
+            <circle cx="634" cy="242" r="12" fill="#b45309" />
+            <text x="634" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">能源与电网调度</text>
+            <text x="634" y="280" text-anchor="middle" font-size="10.5" fill="#92400e">93个试点 · 靠电吃饭</text>
+
+            <circle cx="500" cy="306" r="10" fill="#d97706" />
+            <text x="500" y="328" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">AI 制药 / 临床</text>
+
+            <circle cx="640" cy="306" r="10" fill="#d97706" />
+            <text x="640" y="328" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">无人驾驶出海</text>
+
+            <!-- Legend footer inside SVG -->
+            <text x="380" y="384" text-anchor="middle" font-size="11" fill="#78716c">圆点越大，代表目前投入越密集；右下角虚线区是未来 1–2 年最不挤、利润也最稳的方向。</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：综合 2026 年 12 月各行业公开数据整理，用来一眼看清哪儿挤、哪儿空。
+        </figcaption>
+      </figure>
+
+      <h3>接下来 1–2 年，有四个几乎铁板钉钉的变化</h3>
+
+      <p>
+        <strong>变化 1｜抢电，成了比抢芯片更现实的瓶颈。</strong>
+        以前大家觉得电费只是机房账单里的一项，现在国外建电网排队动辄好几年，逼得亚马逊、微软直接跟核电站签 20 年对赌长约；国内则在重庆等地直接把绿电、算力机房建在一起。未来两年，<strong>谁手里有便宜又稳定的电，还能用 AI 帮电网和工厂省电</strong>，谁就握着底牌。
+      </p>
+
+      <p>
+        <strong>变化 2｜大模型本身变成“自来水”，“行业字典”才是真护城河。</strong>
+        既然 81% 的大企业都同时接三家以上模型，说明大模型本身已经很难锁住客户了。真正让客户离不开的，是<strong>夹在模型和企业老系统之间的那本“业务字典”</strong>——它告诉 AI：在这家银行里什么算高风险、这家工厂 3 号泵报警该派哪张工单、这家医院的化验单怎么对上医保报销。谁帮客户把这本字典建起来，客户就很难再换掉你。
+      </p>
+
+      <p>
+        <strong>变化 3｜AI 搞科研，不再拼“生成得多快”，改拼“挑得有多准”。</strong>
+        以前 AI 制药讲的故事是“我生成候选分子比人类快 100 倍”。现在大家都会生成了，真正的难题变成了：<strong>一万个候选方案里，到底哪一个值得砸几亿美金去做真人临床？</strong>2027 年，光会画分子式的公司会很难融资，钱只会流向手里握着真实临床数据和监管过审能力的玩家。
+      </p>
+
+      <p>
+        <strong>变化 4｜“全自动接管”短期别想了，“AI 干九成、人拍最后一板”才是主流。</strong>
+        一边是版权官司扯皮，一边是黑客用 AI 攻击网银逼得银行让财务拔 U 盾。这给所有大企业老板敲了警钟：<strong>绝不能把公司钥匙直接交给一个黑盒 AI。</strong>所以未来两年真正卖得动的，一定是那种<strong>“干活很麻利，但每一步都留痕、关键动作必须等人类点确认”</strong>的半自动协作工具。
+      </p>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section" id="sec-3">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 · 扒开表象看本质</div>
+          <h2>为什么以前嫌弃的“脏活累活”，在 AI 时代反而成了最稳的护城河？</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="03 底层逻辑：为什么轻资产软件变脆，传统行业反而稳？"
+          data-section-summary="拆解正在塌缩的三层薄生意，以及重资产行业真正值钱的四层结构，并对比供应链、能源工业控制面、医疗合规工作流三大蓝海的赚钱方式。"
+        >💬 聊聊这个底层逻辑</button>
+      </div>
+
+      <p>
+        以前互联网创业教科书的第一课，就是“一定要轻资产、快迭代，离脏活累活远一点”。但在 AI 时代，这条铁律彻底反过来了：<strong>越轻、越纯线上、规矩越少的软件，大模型下一次升级就越容易顺手把你吃掉。</strong>
+      </p>
+      <p>
+        反过来看传统重行业，它们之所以“难啃”，是因为自带三道天然防火墙：<strong>老系统数据碎得像拼图、很多规矩只写在老师傅脑子里、而且错一次可能赔掉上千万甚至丢牌照。</strong>大模型靠网上公开资料根本学不会这些，于是行业里自然长出了下面这四层新结构：
+      </p>
+
+      <!-- SVG FIGURE 2: 4-Layer Vertical Value Stack -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 2｜钱正在从“薄生意”流向“四层硬结构”</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="钱正在从薄生意流向四层硬结构">
+            <defs>
+              <marker id="arr-mig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f" />
+              </marker>
+            </defs>
+            <rect x="2" y="2" width="756" height="322" rx="10" fill="#fcfbf8" stroke="#e5dfd5" />
+
+            <!-- Left Column: Collapsing Thin Layers -->
+            <text x="132" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">越来越难赚的“薄生意”</text>
+            <text x="132" y="51" text-anchor="middle" font-size="11" fill="#b91c1c">（谁都能抄 · 随时被大厂吃掉）</text>
+
+            <rect x="24" y="72" width="216" height="62" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-dasharray="5 3" />
+            <text x="132" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">倒卖大模型接口</text>
+            <text x="132" y="118" text-anchor="middle" font-size="11" fill="#7f1d1d">客户同时接三家 · 随时换掉你</text>
+
+            <rect x="24" y="148" width="216" height="62" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-dasharray="5 3" />
+            <text x="132" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">通用聊天框 / 套壳站</text>
+            <text x="132" y="194" text-anchor="middle" font-size="11" fill="#7f1d1d">不懂行话和账本 · 一问就胡说</text>
+
+            <rect x="24" y="224" width="216" height="62" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-dasharray="5 3" />
+            <text x="132" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">一次性演示 Demo</text>
+            <text x="132" y="270" text-anchor="middle" font-size="11" fill="#7f1d1d">接不进真实系统 · 演示完就吃灰</text>
+
+            <!-- Migration Arrows -->
+            <line x1="252" y1="178" x2="306" y2="178" stroke="#1e3a5f" stroke-width="2.4" marker-end="url(#arr-mig)" />
+            <text x="279" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">利润</text>
+            <text x="279" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a5f">转移</text>
+
+            <!-- Right Column: 4-Layer Deep Stack -->
+            <text x="528" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a5f">传统行业 AI 真正值钱的四层结构</text>
+            <text x="528" y="51" text-anchor="middle" font-size="11" fill="#57534e">（换掉成本极高 · 按结果或年费稳定收钱）</text>
+
+            <!-- Layer 4 (Top) -->
+            <rect x="318" y="68" width="380" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+            <text x="334" y="91" font-size="13" font-weight="700" fill="#14532d">④ 一线看得懂的驾驶舱与成品报告</text>
+            <text x="334" y="109" font-size="11" fill="#166534">3D/状态看板 · 一眼看清异常 · 按结果或年费收费</text>
+
+            <!-- Layer 3 -->
+            <rect x="318" y="130" width="380" height="54" rx="8" fill="#eef3f8" stroke="#1e3a5f" stroke-width="1.5" />
+            <text x="334" y="153" font-size="13" font-weight="700" fill="#1e3a5f">③ 安全护栏与人工签字门</text>
+            <text x="334" y="171" font-size="11" fill="#334155">只读沙箱防误操作 · AI 干 90% + 人点最后 10% 确认</text>
+
+            <!-- Layer 2 -->
+            <rect x="318" y="192" width="380" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="334" y="215" font-size="13" font-weight="700" fill="#92400e">② 行业业务字典与考题库</text>
+            <text x="334" y="233" font-size="11" fill="#78350f">把老师傅的规矩、指标口径整理给 AI · 越用越准</text>
+
+            <!-- Layer 1 (Bottom) -->
+            <rect x="318" y="254" width="380" height="54" rx="8" fill="#efeae1" stroke="#a8a29e" stroke-width="1.2" />
+            <text x="334" y="277" font-size="13" font-weight="700" fill="#44403c">① 物理底座（巨头与央国企的主场）</text>
+            <text x="334" y="295" font-size="11" fill="#57534e">核电站、工厂传感器、实验室与医院临床</text>
+
+            <!-- Right Bracket: Sweet spot for Software x Design teams -->
+            <path d="M 706 72 L 718 72 L 718 240 L 706 240" fill="none" stroke="#b45309" stroke-width="2.2" />
+            <text x="734" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309" transform="rotate(90 734 156)">软件×设计最佳位置：翻译层</text>
+          </svg>
+        </div>
+        <figcaption class="figure-caption">
+          注：小团队完全不用碰第 ① 层（建电厂、造设备），真正决定客户“愿不愿意买单、敢不敢天天用”的，恰恰是第 ②—④ 层。
+        </figcaption>
+      </figure>
+
+      <h3>未来两年最值得盯紧的三块大蓝海</h3>
+
+      <div class="figure-card" style="padding: 16px;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 18%;">蓝海方向</th>
+                <th style="width: 25%;">现在的痛点与数据</th>
+                <th style="width: 27%;">老软件为什么搞不定</th>
+                <th style="width: 30%;">新的赚钱方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>蓝海 1<br/>供应链 AI 助手</strong></td>
+                <td>制造业供应链用上 AI 的还<strong>不到 5%</strong>，远低于车间生产的 62.3%，被公认为回报率最高的空白地。</td>
+                <td>数据散落在几十家供应商的表格和老系统里，交期、汇率、关税天天变，写死的代码根本跟不上。</td>
+                <td>别按人头卖软件，按<strong>“少压了多少库存、省了多少加急运费”</strong>收订阅费 + 分成。</td>
+              </tr>
+              <tr>
+                <td><strong>蓝海 2<br/>能源与工厂“驾驶舱”</strong></td>
+                <td>国家批了 <strong>93 个能源试点</strong>，中石油半小时调一次全厂参数，Cognite 工业软件价值破 <strong>10 亿美元</strong>。</td>
+                <td>算法团队做出来的界面像十年前的后台，全是密密麻麻的折线图，一线调度员根本不敢拍板。</td>
+                <td>卖<strong>“业务字典 + 一眼看懂的 3D/状态驾驶舱”</strong>项目包，再加每年的维护年费。</td>
+              </tr>
+              <tr>
+                <td><strong>蓝海 3<br/>医疗与金融“留痕工作台”</strong></td>
+                <td>医保影像云存了近 <strong>4.4 亿条</strong>，法务用 AI 看合同达 <strong>87%</strong>，银行刚拉响 U 盾安全警报。</td>
+                <td>普通 AI 容易胡说八道、找不到出处，金融和医疗行业错一次就要吃罚单甚至挨告。</td>
+                <td>卖<strong>“每句话都能点开看原文、关键操作必须人工签字”</strong>的合规工作台，按单量或托管收费。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>
+        说到底，这三块蓝海卖的都不是“算力有多快”，而是<strong>让一个干了二十年的采购经理、电力调度员或医院质控老师，在 3 秒内看懂 AI 为什么这么建议，并且放心地按下“同意执行”的那份踏实感。</strong>
+      </p>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section" id="sec-4">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 · 创业者怎么下手</div>
+          <h2>不用去建核电站：软件×设计团队最顺手的位置，是“最后 1 公里翻译官”</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-discuss subtle"
+          data-discuss
+          data-section-title="04 实操建议：软件×设计团队切入传统行业的 4 种打法"
+          data-section-summary="软件×设计团队不用做重资产，可以从 4 个务实方向试水：卖2周轻量业务字典包、给工业/能源算法商做可视化驾驶舱、沉淀高信任人工签字UI模板、找本地产业带老专家组队。"
+        >💬 聊聊怎么落地</button>
+      </div>
+
+      <p>
+        一聊到核电、工厂、银行，做软件和设计的创业者很容易打退堂鼓：“我们又没有核物理博士，也没有实验室，这些大机会跟我们有啥关系？”
+      </p>
+      <p>
+        还真有大关系！你看前面提到的工业软件巨头 Cognite，它 12 月升级最引以为傲的卖点根本不是什么新算法，而是<strong>“别再只吐一大段文字了，直接把工厂数据变成 3D 联动画面和现成报告”</strong>。几乎所有传统大企业上 AI，都卡在同一个毛病上：<strong>底层模型花了几百万买来，但一线员工打开一看，界面丑得像上世纪的后台，不知道 AI 怎么算出来的，出了错谁负责也不清楚——最后全在吃灰。</strong>
+      </p>
+      <p>
+        这就是软件×设计团队最稀缺的位置：你们不用去抢科学家的饭碗，而是当好那个<strong>“最后 1 公里翻译官”</strong>——把晦涩的数据和模型，翻译成一线老员工看得懂、敢点确认的好用工具。下面 4 个路子，下个月就能小步试水：
+      </p>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <div>
+            <span class="action-meta">路子 01 · 本月就能试</span>
+            <h4>给中小传统企业卖「2 周业务字典整理包」</h4>
+            <p>Databricks 已经帮大家把“行业字典值钱”这件事科普完了，但它只服务跨国大银行。你们完全可以面向本地制造、外贸供应链、连锁医疗企业，推一个固定价的<strong>“2 周启动包”</strong>：帮他们把核心行话、指标口径整理成 AI 看得懂的文档，配上 50 道业务必考题和只读数据接口。先把企业的“脑子”理顺，后面做 AI 工具顺理成章。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="路子01：2周轻量业务字典整理包怎么卖？"
+              data-section-summary="如何把大厂的业务字典思路降维包装成适合中小制造/供应链企业的 2 周整理包？怎么定价和交付？"
+            >💬 聊聊这个路子</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">路子 02 · 发挥设计+工程强项</span>
+            <h4>帮工业/能源算法公司做「一线驾驶舱」</h4>
+            <p>别再只卷企业官网和营销小程序了。主动去找那些做工业 AI、储能微网或智能仓储的算法公司——他们技术很强，但最缺<strong>“能让调度员一眼看懂的好界面”</strong>。把枯燥的告警日志、能耗优化、排产瓶颈，做成丝滑直观、支持实时联动和回溯的 Web/3D 驾驶舱，既避开了低价内卷，客单价还高得多。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="路子02：怎么切入工业/能源算法公司的界面合作？"
+              data-section-summary="作为体验与界面伙伴，如何与工业互联网、储能或仓储集成商合作，摆脱纯营销站低价竞争？"
+            >💬 聊聊这个路子</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">路子 03 · 30–60 天沉淀武器</span>
+            <h4>打磨一套「AI 干九成 + 人点最后确认」的高信任界面模板</h4>
+            <p>吸取“没人敢让 AI 直接刷卡”和“银行拔 U 盾”的教训，把你们交付给企业的 AI 工具，统一加上一套<strong>防翻车交互</strong>：每条 AI 建议旁边都标清原始单据出处（点一下就能对照原文）、给出把握度提示和“演练预览”，凡是涉及付款、发函、停机的按钮，必须留给人工签字确认。光这一套设计，投标政企和金融项目就能直接拉开代差。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="路子03：高信任人机确认模板怎么设计？"
+              data-section-summary="如何设计适用于供应链、财务、医疗等场景的“原文溯源 + 演练预览 + 人工确认”标准组件库？"
+            >💬 聊聊这个路子</button>
+          </div>
+        </div>
+
+        <div class="action-card">
+          <div>
+            <span class="action-meta">路子 04 · 90 天借船出海</span>
+            <h4>找本地一个产业带，跟老专家组个「铁三角」</h4>
+            <p>别只在互联网圈子里跟同行互卷了。看看你们城市周边 200 公里内最扎实的传统生意是什么（汽配、服装供应链、新能源储能、农产品加工或精密制造），找 1–2 位退休或资深的行业老炮合作：<strong>他们出行业人脉和业务规矩，你们出快速演示原型和好用界面</strong>，专门去啃供应链（不到 5% 普及率）这种最容易见效的单点。</p>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="btn-discuss subtle"
+              data-discuss
+              data-section-title="路子04：怎么找本地产业带老专家合作？"
+              data-section-summary="如何挑选周边 200 公里内的传统产业带，并与行业顾问或集成商谈好不吃亏的分润与合作方式？"
+            >💬 聊聊这个路子</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG FIGURE 3: 90-Day Translation Layer Roadmap -->
+      <figure class="figure-card">
+        <div class="figure-header">
+          <span class="figure-title">图 3｜90 天切入传统行业“最后 1 公里”三步走</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="90天切入传统行业三步走">
+            <rect x="2" y="2" width="756" height="194" rx="10" fill="#fcfbf8" stroke="#e5dfd5" />
+            <line x1="56" y1="38" x2="704" y2="38" stroke="#d4cbbd" stroke-width="3" />
+
+            <!-- Phase 1 -->
+            <circle cx="130" cy="38" r="9" fill="#1e3a5f" />
+            <text x="130" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">第 1 个月 · 选准切口</text>
+            <rect x="24" y="58" width="212" height="120" rx="8" fill="#ffffff" stroke="#d4cbbd" />
+            <text x="38" y="82" font-size="13" font-weight="700" fill="#1c1917">盯紧 1 个本地产业带</text>
+            <text x="38" y="105" font-size="11.5" fill="#57534e">• 挑供应链 / 储能 / 质检单点</text>
+            <text x="38" y="125" font-size="11.5" fill="#57534e">• 找 1–2 位懂行的老专家结盟</text>
+            <text x="38" y="145" font-size="11.5" fill="#57534e">• 拆解老系统最烦的 3 张报表</text>
+            <text x="38" y="166" font-size="11" font-weight="700" fill="#1e3a5f">目标：签下第一家诊断试点</text>
+
+            <!-- Phase 2 -->
+            <circle cx="380" cy="38" r="9" fill="#b45309" />
+            <text x="380" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">第 2 个月 · 做出翻译层</text>
+            <rect x="274" y="58" width="212" height="120" rx="8" fill="#ffffff" stroke="#d4cbbd" />
+            <text x="288" y="82" font-size="13" font-weight="700" fill="#1c1917">交付字典 + 好用驾驶舱</text>
+            <text x="288" y="105" font-size="11.5" fill="#57534e">• 整理行业业务字典和考题</text>
+            <text x="288" y="125" font-size="11.5" fill="#57534e">• 快速做出一眼看懂的界面</text>
+            <text x="288" y="145" font-size="11.5" fill="#57534e">• 加上原文对照和人工确认门</text>
+            <text x="288" y="166" font-size="11" font-weight="700" fill="#b45309">目标：一线老员工敢天天用</text>
+
+            <!-- Phase 3 -->
+            <circle cx="630" cy="38" r="9" fill="#15803d" />
+            <text x="630" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">第 3 个月 · 复制收年费</text>
+            <rect x="524" y="58" width="212" height="120" rx="8" fill="#ffffff" stroke="#d4cbbd" />
+            <text x="538" y="82" font-size="13" font-weight="700" fill="#1c1917">沉淀模板 + 稳定复购</text>
+            <text x="538" y="105" font-size="11.5" fill="#57534e">• 把界面沉淀成行业通用组件</text>
+            <text x="538" y="125" font-size="11.5" fill="#57534e">• 绑定字典更新和巡检年费</text>
+            <text x="538" y="145" font-size="11.5" fill="#57534e">• 复制给同产业带第 2–5 家</text>
+            <text x="538" y="166" font-size="11" font-weight="700" fill="#15803d">目标：跑出标杆和稳定续费</text>
+          </svg>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Bottom Interactive Discussion Panel -->
+    <section class="discuss-panel">
+      <h3>看完有什么想法？直接开个窗口聊聊</h3>
+      <p>点下面按钮，会在 Antigravity 的「AI 深度思考」项目里自动开一个新窗口，带入今天这篇文章的内容，接着帮你拆解具体问题。</p>
+      <div class="discuss-input-row">
+        <input
+          id="custom-question"
+          class="discuss-input"
+          type="text"
+          placeholder="（可选）输入你最想聊的一句话，比如：我们周边主要是制造/外贸厂，第一单该切什么痛点？"
+        />
+        <button
+          type="button"
+          class="btn-discuss"
+          data-discuss
+          data-question-input="custom-question"
+          data-section-title="定制深聊：结合我司周边产业带找切口"
+          data-section-summary="基于 NO.006 期文章《AI 走出屏幕，撞进核电站、工厂和银行柜台》，结合用户的具体问题深入拆解。"
+        >💬 发起讨论窗口</button>
+      </div>
+    </section>
+
+    <div class="sources-box">
+      <strong>本期参考的公开信息（2026 年 12 月核验）：</strong>
+      <ul>
+        <li><strong>能源与工厂</strong>：Vistra / Amazon / X-energy 宾州 Beaver Valley 核电站 1,872 MW 20 年直供协议与 960 MW SMR 可研公告；国家能源局〔2026〕第 6 号公告（93 个“AI+能源”试点）；中石油云南石化公开案例。</li>
+        <li><strong>行业字典与多模型</strong>：Databricks <em>Genie for Industries</em> 金融五大场景发布（2026-12-10）；Cognite <em>Atlas AI</em> 12 月版本（60+ 项升级、只读沙箱、3D 视图及超 10 亿美元客户验证价值）；大企业 CIO 多模型采用调查（81% 采用 3 家以上模型）。</li>
+        <li><strong>制造与医药</strong>：《2026 中国制造业 AI 场景应用白皮书》（167 个案例：车间生产 62.3%、跨系统 AI 助手 3%、供应链 &lt;5%）；云南白药灯塔工厂案例；英矽智能临床三期进展、全国医保影像云近 4.4 亿条与 2026 前 11 个月创新药出海超 1,688 亿美元统计。</li>
+        <li><strong>零售、出行与安全</strong>：凯度（Kantar）2026 假日季 AI 购物调研与沃尔玛 <em>Sparky</em> 客单价 +40% 数据；小马智行 / Verne / Uber 柏林无人车合作（2026-12-23）；央视总台智能演播室（2026-12-28）；德国最高法院移交欧盟法院版权裁决（2026-12-17）；国内多家银行银企直联 U 盾风控提醒（2026-12-25 前后）。</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

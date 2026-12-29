@@ -3,37 +3,27 @@ import Shimmer
 
 struct FeedView: View {
     @EnvironmentObject private var store: AppStore
-    @State private var selectedFilter = "全部"
+    @State private var selectedFilter: FeedFilter = .all
     @State private var searchText = ""
+    @State private var showSearch = false
 
-    private var allTags: [String] {
-        var seen = Set<String>()
-        var ordered: [String] = []
-        for report in store.reports {
-            for tag in report.tags where !seen.contains(tag) {
-                seen.insert(tag)
-                ordered.append(tag)
-            }
-        }
-        return ordered
-    }
-
-    private var filterChips: [String] {
-        ["全部", "未读", "已收藏"] + allTags
+    enum FeedFilter: String, CaseIterable, Identifiable {
+        case all = "全部"
+        case unread = "未读"
+        case bookmarked = "已收藏"
+        var id: String { rawValue }
     }
 
     private var filteredReports: [ReportItem] {
         store.reports.filter { item in
             let matchesFilter: Bool
             switch selectedFilter {
-            case "全部":
+            case .all:
                 matchesFilter = true
-            case "未读":
+            case .unread:
                 matchesFilter = !item.isRead
-            case "已收藏":
+            case .bookmarked:
                 matchesFilter = item.isBookmarked
-            default:
-                matchesFilter = item.tags.contains(selectedFilter)
             }
             guard matchesFilter else { return false }
 
@@ -47,11 +37,20 @@ struct FeedView: View {
     }
 
     private var showFeaturedHero: Bool {
-        selectedFilter == "全部" && searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !filteredReports.isEmpty
+        selectedFilter == .all
+            && searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !filteredReports.isEmpty
     }
 
     private var unreadCount: Int {
         store.reports.filter { !$0.isRead }.count
+    }
+
+    private var formattedTodayDate: String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "MMM d · EEEE"
+        return formatter.string(from: Date()).uppercased()
     }
 
     var body: some View {
@@ -65,48 +64,142 @@ struct FeedView: View {
                     mainFeed
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "搜索标题、洞察摘要或主题")
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("AI 深度思考")
-                        .font(EditorialTheme.serif(17, weight: .bold))
-                        .foregroundColor(EditorialTheme.ink)
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    connectionBadgeButton
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ReportItem.self) { report in
                 ReportReaderView(report: report)
             }
         }
     }
 
-    private var connectionBadgeButton: some View {
-        Button {
-            Haptics.light()
-            Task { await store.refreshAll(silent: false) }
-        } label: {
-            HStack(spacing: 5) {
-                if store.isLoading {
-                    ProgressView()
-                        .scaleEffect(0.75)
-                } else {
-                    Circle()
-                        .fill(statusDotColor)
-                        .frame(width: 7, height: 7)
-                    Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(EditorialTheme.inkSecondary)
+    // MARK: - Editorial Newspaper Masthead
+    private var mastheadHeader: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .center) {
+                Text(formattedTodayDate)
+                    .font(EditorialTheme.mono(10.5, weight: .bold))
+                    .tracking(1.6)
+                    .foregroundColor(EditorialTheme.accent)
+
+                Spacer()
+
+                Button {
+                    Haptics.light()
+                    Task { await store.refreshAll(silent: false) }
+                } label: {
+                    HStack(spacing: 5) {
+                        if store.isLoading {
+                            ProgressView()
+                                .scaleEffect(0.65)
+                        } else {
+                            Circle()
+                                .fill(statusDotColor)
+                                .frame(width: 6, height: 6)
+                        }
+                        Text(syncStatusText)
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundColor(EditorialTheme.inkMuted)
+                    }
                 }
+                .buttonStyle(.plain)
+                .disabled(!store.isConfigured || store.isLoading)
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(EditorialTheme.surfaceSubtle)
-            .clipShape(Capsule())
+
+            HStack(alignment: .bottom) {
+                Text("AI 深度思考")
+                    .font(EditorialTheme.serif(29, weight: .bold))
+                    .foregroundColor(EditorialTheme.ink)
+
+                Spacer()
+
+                Button {
+                    Haptics.light()
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        showSearch.toggle()
+                        if !showSearch { searchText = "" }
+                    }
+                } label: {
+                    Image(systemName: showSearch ? "xmark" : "magnifyingglass")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(EditorialTheme.inkSecondary)
+                        .frame(width: 32, height: 32)
+                        .background(EditorialTheme.surfaceSubtle)
+                        .clipShape(Circle())
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.top, 4)
+
+            if showSearch {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 13))
+                        .foregroundColor(EditorialTheme.inkMuted)
+                    TextField("搜索标题、洞察或主题…", text: $searchText)
+                        .font(.system(size: 14))
+                        .foregroundColor(EditorialTheme.ink)
+                    if !searchText.isEmpty {
+                        Button {
+                            searchText = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 13))
+                                .foregroundColor(EditorialTheme.inkMuted)
+                        }
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .background(EditorialTheme.surfaceSubtle)
+                .cornerRadius(10)
+                .padding(.top, 12)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+
+            // Minimal Underline Filter Tabs (No pill clutter)
+            HStack(spacing: 24) {
+                ForEach(FeedFilter.allCases) { filter in
+                    let isSelected = selectedFilter == filter
+                    Button {
+                        Haptics.selection()
+                        withAnimation(.easeInOut(duration: 0.18)) {
+                            selectedFilter = filter
+                        }
+                    } label: {
+                        VStack(spacing: 8) {
+                            HStack(spacing: 4) {
+                                Text(filter.rawValue)
+                                    .font(.system(size: 14, weight: isSelected ? .semibold : .regular))
+                                    .foregroundColor(isSelected ? EditorialTheme.ink : EditorialTheme.inkMuted)
+                                if filter == .unread && unreadCount > 0 {
+                                    Text("\(unreadCount)")
+                                        .font(EditorialTheme.mono(10.5, weight: .bold))
+                                        .foregroundColor(EditorialTheme.accent)
+                                }
+                            }
+                            Rectangle()
+                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
+                                .frame(height: 2)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                Spacer()
+            }
+            .padding(.top, 16)
+
+            EditorialDivider()
         }
-        .disabled(!store.isConfigured || store.isLoading)
+        .padding(.horizontal, 20)
+        .padding(.top, 10)
+    }
+
+    private var syncStatusText: String {
+        switch store.connectionState {
+        case .connected: return "已同步"
+        case .syncing: return "同步中"
+        case .offline: return "离线缓存"
+        case .unconfigured: return "未连接"
+        }
     }
 
     private var statusDotColor: Color {
@@ -118,139 +211,73 @@ struct FeedView: View {
         }
     }
 
-    private var mastheadView: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("STRATEGIC BRIEFING")
-                    .font(EditorialTheme.mono(10, weight: .bold))
-                    .tracking(1.8)
-                    .foregroundColor(EditorialTheme.accent)
-                Spacer()
-                if unreadCount > 0 {
-                    Text("\(unreadCount) 期未读")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(EditorialTheme.inkMuted)
-                } else if !store.reports.isEmpty {
-                    Text("已全部读完")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(EditorialTheme.success)
-                }
-            }
-
-            Text("每日战略内参")
-                .font(EditorialTheme.serif(28, weight: .bold))
-                .foregroundColor(EditorialTheme.ink)
-
-            EditorialDivider()
-                .padding(.top, 4)
-        }
-        .padding(.horizontal, 18)
-        .padding(.top, 8)
-    }
-
-    private var filterBar: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(filterChips, id: \.self) { chip in
-                    let isSelected = selectedFilter == chip
-                    Button {
-                        Haptics.selection()
-                        withAnimation(.easeInOut(duration: 0.18)) {
-                            selectedFilter = chip
-                        }
-                    } label: {
-                        Text(chip)
-                            .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 7)
-                            .background(isSelected ? EditorialTheme.ink : EditorialTheme.surface)
-                            .foregroundColor(isSelected ? EditorialTheme.paper : EditorialTheme.inkSecondary)
-                            .clipShape(Capsule())
-                            .overlay(
-                                Capsule()
-                                    .stroke(isSelected ? Color.clear : EditorialTheme.hairline, lineWidth: 0.75)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 18)
-            .padding(.vertical, 4)
-        }
-    }
-
+    // MARK: - Main Borderless Feed
     private var mainFeed: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 16) {
-                mastheadView
+            LazyVStack(alignment: .leading, spacing: 0) {
+                mastheadHeader
 
                 if store.isOfflineMode {
                     HStack(spacing: 8) {
                         Image(systemName: "wifi.slash")
-                            .font(.system(size: 12, weight: .semibold))
-                        Text("离线阅读模式 · 正在展示本地缓存内参")
+                            .font(.system(size: 11.5, weight: .semibold))
+                        Text("离线模式 · 正在展示本地缓存内参")
                             .font(.system(size: 12, weight: .medium))
                         Spacer()
                     }
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 9)
                     .background(EditorialTheme.accentSoft)
                     .foregroundColor(EditorialTheme.accent)
-                    .cornerRadius(10)
-                    .padding(.horizontal, 18)
+                    .cornerRadius(8)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 14)
                 }
 
-                filterBar
-
                 if store.isLoading && store.reports.isEmpty {
-                    VStack(spacing: 14) {
-                        ForEach(0..<3, id: \.self) { _ in
-                            EditorialSkeletonCard()
+                    VStack(spacing: 0) {
+                        ForEach(0..<4, id: \.self) { _ in
+                            BorderlessSkeletonRow()
+                            EditorialDivider().padding(.horizontal, 20)
                         }
                     }
-                    .padding(.horizontal, 18)
+                    .padding(.top, 12)
                 } else if filteredReports.isEmpty {
                     VStack(spacing: 10) {
                         Image(systemName: "doc.text.magnifyingglass")
-                            .font(.system(size: 32, weight: .light))
+                            .font(.system(size: 30, weight: .light))
                             .foregroundColor(EditorialTheme.inkMuted)
                         Text("暂无匹配的深度内参")
-                            .font(.system(size: 15, weight: .medium))
+                            .font(.system(size: 14.5, weight: .medium))
                             .foregroundColor(EditorialTheme.inkSecondary)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.top, 64)
+                    .padding(.top, 72)
                 } else {
                     if showFeaturedHero, let hero = filteredReports.first {
                         NavigationLink(value: hero) {
-                            FeaturedIssueCard(
+                            GlurHeroCoverCard(
                                 report: hero,
-                                isCached: store.cachedReportFiles.contains(hero.file)
+                                onToggleBookmark: {
+                                    Task { await store.toggleBookmark(hero) }
+                                }
                             )
                         }
                         .buttonStyle(.plain)
-                        .contextMenu {
-                            Button {
-                                Task { await store.toggleBookmark(hero) }
-                            } label: {
-                                Label(hero.isBookmarked ? "取消收藏" : "收藏本期", systemImage: hero.isBookmarked ? "bookmark.slash" : "bookmark")
-                            }
-                        }
-                        .padding(.horizontal, 18)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 18)
+                        .padding(.bottom, 22)
 
                         if filteredReports.count > 1 {
                             HStack {
-                                Text("ARCHIVE · 往期内参")
-                                    .font(EditorialTheme.mono(10, weight: .bold))
-                                    .tracking(1.4)
+                                Text("ARCHIVE · 往期精选")
+                                    .font(EditorialTheme.mono(10.5, weight: .bold))
+                                    .tracking(1.6)
                                     .foregroundColor(EditorialTheme.inkMuted)
                                 Spacer()
-                                Text("共 \(filteredReports.count - 1) 期")
-                                    .font(.system(size: 11))
-                                    .foregroundColor(EditorialTheme.inkMuted)
                             }
-                            .padding(.horizontal, 18)
-                            .padding(.top, 6)
+                            .padding(.horizontal, 20)
+                            .padding(.bottom, 4)
 
                             ForEach(Array(filteredReports.dropFirst())) { item in
                                 archiveRow(item)
@@ -263,7 +290,7 @@ struct FeedView: View {
                     }
                 }
             }
-            .padding(.bottom, 28)
+            .padding(.bottom, 32)
         }
         .refreshable {
             await store.refreshAll(silent: false)
@@ -271,47 +298,50 @@ struct FeedView: View {
     }
 
     private func archiveRow(_ item: ReportItem) -> some View {
-        NavigationLink(value: item) {
-            EditorialReportCard(
-                report: item,
-                isCached: store.cachedReportFiles.contains(item.file)
-            )
-        }
-        .buttonStyle(.plain)
-        .contextMenu {
-            Button {
-                Task { await store.toggleBookmark(item) }
-            } label: {
-                Label(item.isBookmarked ? "取消收藏" : "收藏本期", systemImage: item.isBookmarked ? "bookmark.slash" : "bookmark")
+        VStack(spacing: 0) {
+            NavigationLink(value: item) {
+                BorderlessReportRow(
+                    report: item,
+                    onToggleBookmark: {
+                        Task { await store.toggleBookmark(item) }
+                    }
+                )
             }
+            .buttonStyle(.plain)
+            .contextMenu {
+                Button {
+                    Task { await store.toggleBookmark(item) }
+                } label: {
+                    Label(item.isBookmarked ? "取消收藏" : "收藏本期", systemImage: item.isBookmarked ? "bookmark.slash" : "bookmark")
+                }
+                if !item.isRead {
+                    Button {
+                        Task { await store.markAsRead(item) }
+                    } label: {
+                        Label("标为已读", systemImage: "checkmark.circle")
+                    }
+                }
+            }
+
+            EditorialDivider()
+                .padding(.horizontal, 20)
         }
-        .padding(.horizontal, 18)
     }
 
     private var unconfiguredView: some View {
         VStack(spacing: 18) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(EditorialTheme.surface)
-                    .frame(width: 68, height: 68)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.75)
-                    )
-                Image(systemName: "book.closed.fill")
-                    .font(.system(size: 28))
-                    .foregroundColor(EditorialTheme.accent)
-            }
+            Image(systemName: "book.closed")
+                .font(.system(size: 34, weight: .light))
+                .foregroundColor(EditorialTheme.accent)
 
             VStack(spacing: 8) {
                 Text("接入你的私人内参云端")
                     .font(EditorialTheme.serif(22, weight: .bold))
                     .foregroundColor(EditorialTheme.ink)
-                Text("在 GitHub Secrets 中预置服务器地址与 Token 后，每次打包安装都将自动接入并同步，无需手动配置。")
+                Text("前往偏好设置填入云端凭证，即可自动同步每日深度内参。")
                     .font(.system(size: 14))
                     .foregroundColor(EditorialTheme.inkSecondary)
                     .multilineTextAlignment(.center)
-                    .lineSpacing(4)
                     .padding(.horizontal, 36)
             }
 
@@ -319,145 +349,210 @@ struct FeedView: View {
                 store.selectedTab = 3
             } label: {
                 Text("前往偏好设置")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 14.5, weight: .semibold))
                     .padding(.horizontal, 24)
                     .padding(.vertical, 12)
                     .background(EditorialTheme.ink)
                     .foregroundColor(EditorialTheme.paper)
                     .clipShape(Capsule())
             }
-            .padding(.top, 6)
         }
         .padding()
     }
 }
 
-// MARK: - Featured Latest Issue Card
-private struct FeaturedIssueCard: View {
+// MARK: - Glur Progressive-Blur Hero Cover Card
+private struct GlurHeroCoverCard: View {
     let report: ReportItem
-    let isCached: Bool
+    let onToggleBookmark: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
-                Text("LATEST ISSUE")
-                    .font(EditorialTheme.mono(10, weight: .bold))
-                    .tracking(1.4)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(EditorialTheme.accent)
+        ZStack(alignment: .bottomLeading) {
+            // 1. Generative Architectural Editorial Cover Artwork + Progressive Blur
+            ZStack {
+                ArchitecturalCoverArtwork(issue: report.issue)
+                ArchitecturalCoverArtwork(issue: report.issue)
+                    .blur(radius: 16, opaque: true)
+                    .mask(
+                        LinearGradient(
+                            stops: [
+                                .init(color: .clear, location: 0.34),
+                                .init(color: .black.opacity(0.65), location: 0.62),
+                                .init(color: .black, location: 0.84)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+            }
+
+            // 2. Soft Editorial Dark Gradient Scrim for Crisp Typography
+            LinearGradient(
+                stops: [
+                    .init(color: Color.black.opacity(0.06), location: 0.0),
+                    .init(color: Color.black.opacity(0.18), location: 0.42),
+                    .init(color: Color.black.opacity(0.74), location: 0.75),
+                    .init(color: Color.black.opacity(0.92), location: 1.0)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+
+            // 3. Foreground Editorial Overlay
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text("\(report.issueLabel) · 头版内参")
+                        .font(EditorialTheme.mono(10.5, weight: .bold))
+                        .tracking(1.3)
+                        .foregroundColor(Color(red: 0.96, green: 0.80, blue: 0.56))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.ultraThinMaterial.opacity(0.55))
+                        .background(Color.black.opacity(0.25))
+                        .cornerRadius(6)
+
+                    Spacer()
+
+                    Button(action: onToggleBookmark) {
+                        Image(systemName: report.isBookmarked ? "bookmark.fill" : "bookmark")
+                            .font(.system(size: 13.5, weight: .semibold))
+                            .foregroundColor(report.isBookmarked ? Color(red: 0.93, green: 0.70, blue: 0.36) : .white.opacity(0.88))
+                            .symbolEffect(.bounce, value: report.isBookmarked)
+                            .frame(width: 32, height: 32)
+                            .background(Color.black.opacity(0.28))
+                            .clipShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                Spacer()
+
+                Text(report.title)
+                    .font(EditorialTheme.serif(21, weight: .bold))
                     .foregroundColor(.white)
-                    .cornerRadius(4)
+                    .lineSpacing(4)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(3)
 
-                Text(report.issueLabel)
-                    .font(EditorialTheme.mono(11, weight: .bold))
-                    .foregroundColor(EditorialTheme.accent)
-
-                Text("·")
-                    .foregroundColor(EditorialTheme.inkMuted)
-
-                Text(report.date)
-                    .font(.system(size: 12))
-                    .foregroundColor(EditorialTheme.inkMuted)
-
-                Spacer()
-
-                if !report.isRead {
-                    Circle()
-                        .fill(EditorialTheme.accent)
-                        .frame(width: 8, height: 8)
-                }
-                if report.isBookmarked {
-                    Image(systemName: "bookmark.fill")
+                HStack(spacing: 8) {
+                    Text(report.dimension.isEmpty ? report.date : "\(report.dimension) · \(report.date)")
                         .font(.system(size: 12))
-                        .foregroundColor(EditorialTheme.accent)
-                }
-            }
-
-            Text(report.title)
-                .font(EditorialTheme.serif(22, weight: .bold))
-                .foregroundColor(EditorialTheme.ink)
-                .lineSpacing(4)
-                .multilineTextAlignment(.leading)
-
-            Text(report.summary)
-                .font(.system(size: 14.5))
-                .foregroundColor(EditorialTheme.inkSecondary)
-                .lineSpacing(5)
-                .lineLimit(4)
-                .multilineTextAlignment(.leading)
-
-            EditorialDivider()
-
-            HStack(spacing: 8) {
-                if !report.dimension.isEmpty {
-                    Text(report.dimension)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundColor(EditorialTheme.editorialNavy)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(EditorialTheme.editorialNavy.opacity(0.09))
-                        .cornerRadius(5)
+                        .foregroundColor(.white.opacity(0.72))
                         .lineLimit(1)
-                }
 
-                Spacer()
+                    Spacer()
 
-                HStack(spacing: 10) {
-                    if isCached {
-                        Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 11))
-                            .foregroundColor(EditorialTheme.success.opacity(0.85))
-                    }
-                    if report.noteCount > 0 {
-                        Label("\(report.noteCount)", systemImage: "highlighter")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundColor(EditorialTheme.inkMuted)
-                    }
-                    if report.discussionCount > 0 {
-                        Label("\(report.discussionCount)", systemImage: "text.bubble")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundColor(EditorialTheme.inkMuted)
-                    }
                     Text("阅读全文 →")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(EditorialTheme.accent)
+                        .font(.system(size: 12.5, weight: .semibold))
+                        .foregroundColor(Color(red: 0.95, green: 0.75, blue: 0.44))
                 }
+                .padding(.top, 12)
             }
+            .padding(18)
         }
-        .padding(20)
-        .background(EditorialTheme.surface)
-        .cornerRadius(16)
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(EditorialTheme.hairline, lineWidth: 1)
-        )
-        .shadow(color: Color.black.opacity(0.045), radius: 14, x: 0, y: 6)
+        .frame(height: 272)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .shadow(color: Color.black.opacity(0.16), radius: 18, x: 0, y: 10)
     }
 }
 
-// MARK: - Editorial Archive Card
-private struct EditorialReportCard: View {
-    let report: ReportItem
-    let isCached: Bool
+private struct ArchitecturalCoverArtwork: View {
+    let issue: Int
+
+    private var palette: (Color, Color, Color) {
+        let palettes: [(Color, Color, Color)] = [
+            (Color(red: 0.10, green: 0.13, blue: 0.18), Color(red: 0.11, green: 0.10, blue: 0.09), Color(red: 0.24, green: 0.15, blue: 0.08)),
+            (Color(red: 0.13, green: 0.11, blue: 0.10), Color(red: 0.09, green: 0.14, blue: 0.16), Color(red: 0.22, green: 0.14, blue: 0.07)),
+            (Color(red: 0.11, green: 0.12, blue: 0.15), Color(red: 0.16, green: 0.12, blue: 0.10), Color(red: 0.20, green: 0.14, blue: 0.09))
+        ]
+        return palettes[abs(issue) % palettes.count]
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        ZStack {
+            LinearGradient(
+                colors: [palette.0, palette.1, palette.2],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+
+            RadialGradient(
+                colors: [Color(red: 0.886, green: 0.616, blue: 0.282).opacity(0.45), .clear],
+                center: UnitPoint(x: 0.76, y: 0.22),
+                startRadius: 8,
+                endRadius: 190
+            )
+
+            Canvas { context, size in
+                let center = CGPoint(x: size.width * 0.74, y: size.height * 0.28)
+                // Architectural concentric rings & axis hairlines
+                for radius in [48.0, 82.0, 118.0] {
+                    let rect = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
+                    context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.11)), lineWidth: 0.7)
+                }
+                var hLine = Path()
+                hLine.move(to: CGPoint(x: 0, y: center.y))
+                hLine.addLine(to: CGPoint(x: size.width, y: center.y))
+                context.stroke(hLine, with: .color(.white.opacity(0.08)), lineWidth: 0.6)
+
+                var vLine = Path()
+                vLine.move(to: CGPoint(x: center.x, y: 0))
+                vLine.addLine(to: CGPoint(x: center.x, y: size.height))
+                context.stroke(vLine, with: .color(.white.opacity(0.08)), lineWidth: 0.6)
+
+                // Interlocking minimalist geometric prisms matching App Icon
+                let goldPrism = hexagonPath(center: CGPoint(x: center.x - 16, y: center.y), radius: 42)
+                context.stroke(goldPrism, with: .color(Color(red: 0.886, green: 0.616, blue: 0.282).opacity(0.75)), lineWidth: 1.6)
+
+                let ivoryPrism = hexagonPath(center: CGPoint(x: center.x + 16, y: center.y + 8), radius: 36)
+                context.stroke(ivoryPrism, with: .color(Color(red: 0.96, green: 0.95, blue: 0.92).opacity(0.55)), lineWidth: 1.2)
+            }
+        }
+    }
+
+    private func hexagonPath(center: CGPoint, radius: CGFloat) -> Path {
+        var path = Path()
+        for i in 0..<6 {
+            let angle = CGFloat(i) * (.pi / 3) - (.pi / 2)
+            let pt = CGPoint(x: center.x + radius * cos(angle), y: center.y + radius * sin(angle))
+            if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
+        }
+        path.closeSubpath()
+        return path
+    }
+}
+
+// MARK: - Borderless Editorial Archive Row (No card box, max 3 visual anchors)
+private struct BorderlessReportRow: View {
+    let report: ReportItem
+    let onToggleBookmark: () -> Void
+
+    private var shortDate: String {
+        let parts = report.date.split(separator: "-")
+        if parts.count == 3 {
+            return "\(parts[1])月\(parts[2])日"
+        }
+        return report.date
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            // Anchor 1: Minimal Eyebrow Metadata
             HStack(spacing: 6) {
                 if !report.isRead {
                     Circle()
                         .fill(EditorialTheme.accent)
-                        .frame(width: 7, height: 7)
+                        .frame(width: 6, height: 6)
                 }
 
                 Text(report.issueLabel)
                     .font(EditorialTheme.mono(11, weight: .bold))
-                    .foregroundColor(EditorialTheme.editorialNavy)
+                    .foregroundColor(report.isRead ? EditorialTheme.inkMuted : EditorialTheme.accent)
 
                 Text("·")
                     .foregroundColor(EditorialTheme.inkMuted)
 
-                Text(report.date)
+                Text(shortDate)
                     .font(.system(size: 12))
                     .foregroundColor(EditorialTheme.inkMuted)
 
@@ -470,100 +565,57 @@ private struct EditorialReportCard: View {
 
                 Spacer()
 
-                if isCached {
-                    Image(systemName: "arrow.down.circle.fill")
-                        .font(.system(size: 11))
-                        .foregroundColor(EditorialTheme.success.opacity(0.75))
+                Button(action: onToggleBookmark) {
+                    Image(systemName: report.isBookmarked ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 12.5))
+                        .foregroundColor(report.isBookmarked ? EditorialTheme.accent : EditorialTheme.inkMuted.opacity(0.55))
+                        .symbolEffect(.bounce, value: report.isBookmarked)
+                        .padding(.leading, 8)
                 }
-                if report.isBookmarked {
-                    Image(systemName: "bookmark.fill")
-                        .font(.system(size: 11))
-                        .foregroundColor(EditorialTheme.accent)
-                }
+                .buttonStyle(.plain)
             }
 
+            // Anchor 2: Strong Serif Editorial Headline
             Text(report.title)
-                .font(EditorialTheme.serif(17.5, weight: .semibold))
-                .foregroundColor(EditorialTheme.ink)
-                .lineSpacing(3)
+                .font(EditorialTheme.serif(18, weight: .bold))
+                .foregroundColor(report.isRead ? EditorialTheme.ink.opacity(0.76) : EditorialTheme.ink)
+                .lineSpacing(3.5)
                 .multilineTextAlignment(.leading)
                 .lineLimit(3)
 
+            // Anchor 3: Clean 2-Line Lead
             Text(report.summary)
                 .font(.system(size: 13.5))
                 .foregroundColor(EditorialTheme.inkSecondary)
                 .lineSpacing(4)
                 .multilineTextAlignment(.leading)
                 .lineLimit(2)
-
-            HStack(spacing: 6) {
-                ForEach(report.tags.prefix(3), id: \.self) { tag in
-                    Text(tag)
-                        .font(.system(size: 11, weight: .medium))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(EditorialTheme.surfaceSubtle)
-                        .foregroundColor(EditorialTheme.inkSecondary)
-                        .cornerRadius(5)
-                }
-
-                Spacer()
-
-                if report.noteCount > 0 {
-                    Label("\(report.noteCount)", systemImage: "highlighter")
-                        .font(.system(size: 11))
-                        .foregroundColor(EditorialTheme.inkMuted)
-                }
-                if report.discussionCount > 0 {
-                    Label("\(report.discussionCount)", systemImage: "text.bubble")
-                        .font(.system(size: 11))
-                        .foregroundColor(EditorialTheme.inkMuted)
-                }
-            }
         }
-        .padding(16)
-        .background(EditorialTheme.surface)
-        .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.75)
-        )
+        .padding(.horizontal, 20)
+        .padding(.vertical, 18)
+        .contentShape(Rectangle())
     }
 }
 
-// MARK: - Skeleton Loader using SwiftUI-Shimmer
-private struct EditorialSkeletonCard: View {
+// MARK: - Borderless Shimmer Skeleton Row
+private struct BorderlessSkeletonRow: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(EditorialTheme.surfaceSubtle)
-                    .frame(width: 68, height: 14)
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(EditorialTheme.surfaceSubtle)
-                    .frame(width: 84, height: 14)
-                Spacer()
-            }
-            RoundedRectangle(cornerRadius: 5)
+        VStack(alignment: .leading, spacing: 10) {
+            RoundedRectangle(cornerRadius: 3)
                 .fill(EditorialTheme.surfaceSubtle)
-                .frame(height: 20)
-            RoundedRectangle(cornerRadius: 5)
-                .fill(EditorialTheme.surfaceSubtle)
-                .frame(width: 220, height: 20)
+                .frame(width: 140, height: 12)
             RoundedRectangle(cornerRadius: 4)
                 .fill(EditorialTheme.surfaceSubtle)
-                .frame(height: 14)
+                .frame(height: 19)
             RoundedRectangle(cornerRadius: 4)
                 .fill(EditorialTheme.surfaceSubtle)
-                .frame(width: 180, height: 14)
+                .frame(width: 230, height: 19)
+            RoundedRectangle(cornerRadius: 3)
+                .fill(EditorialTheme.surfaceSubtle)
+                .frame(height: 13)
         }
-        .padding(18)
-        .background(EditorialTheme.surface)
-        .cornerRadius(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.75)
-        )
+        .padding(.horizontal, 20)
+        .padding(.vertical, 18)
         .shimmering()
     }
 }

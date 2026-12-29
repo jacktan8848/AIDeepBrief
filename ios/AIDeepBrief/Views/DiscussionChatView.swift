@@ -38,12 +38,12 @@ struct DiscussionChatView: View {
             EditorialTheme.paper.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                contextHeader
+                contextStrip
                 EditorialDivider()
 
                 ScrollViewReader { proxy in
                     ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 18) {
+                        LazyVStack(alignment: .leading, spacing: 24) {
                             if isLoading && messages.isEmpty {
                                 HStack(spacing: 10) {
                                     ProgressView()
@@ -53,18 +53,18 @@ struct DiscussionChatView: View {
                                         .foregroundColor(EditorialTheme.inkSecondary)
                                 }
                                 .frame(maxWidth: .infinity)
-                                .padding(.top, 48)
+                                .padding(.top, 52)
                             }
 
                             ForEach(messages) { msg in
-                                EditorialMessageView(message: msg) {
+                                BorderlessMemoMessage(message: msg) {
                                     store.showToastMessage("已复制到剪贴板", icon: "doc.on.doc")
                                 }
                                 .id(msg.id)
                             }
 
                             if isStreaming {
-                                EditorialMessageView(
+                                BorderlessMemoMessage(
                                     message: ChatMessage(
                                         id: "streaming",
                                         discussionId: discussion?.id,
@@ -95,15 +95,15 @@ struct DiscussionChatView: View {
                                 quickPromptStrip
                             }
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 18)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 20)
                     }
-                    .onChange(of: messages.count) { _ in
+                    .onChange(of: messages.count) {
                         withAnimation(.easeOut(duration: 0.25)) {
                             proxy.scrollTo(messages.last?.id, anchor: .bottom)
                         }
                     }
-                    .onChange(of: streamingText) { _ in
+                    .onChange(of: streamingText) {
                         proxy.scrollTo("streaming-anchor", anchor: .bottom)
                     }
                 }
@@ -115,7 +115,7 @@ struct DiscussionChatView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("战略深度对话")
+                Text("战略顾问")
                     .font(EditorialTheme.serif(16, weight: .bold))
                     .foregroundColor(EditorialTheme.ink)
             }
@@ -139,7 +139,7 @@ struct DiscussionChatView: View {
     }
 
     @ViewBuilder
-    private var contextHeader: some View {
+    private var contextStrip: some View {
         let sectionTitle = discussion?.sectionTitle ?? newContext?.sectionTitle ?? ""
         let subtitle: String = {
             if let disc = discussion {
@@ -152,12 +152,12 @@ struct DiscussionChatView: View {
             HStack(spacing: 10) {
                 Rectangle()
                     .fill(EditorialTheme.accent)
-                    .frame(width: 3, height: 32)
+                    .frame(width: 2.5, height: 28)
                     .cornerRadius(2)
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(sectionTitle)
-                        .font(.system(size: 13.5, weight: .semibold))
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(EditorialTheme.ink)
                         .lineLimit(1)
                     Text(subtitle)
@@ -167,17 +167,20 @@ struct DiscussionChatView: View {
                 }
                 Spacer()
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 20)
             .padding(.vertical, 10)
-            .background(EditorialTheme.surface)
+            .background(EditorialTheme.paper)
         }
     }
 
     private var quickPromptStrip: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
+            EditorialDivider()
+                .padding(.bottom, 4)
+
             Text("继续追问")
                 .font(EditorialTheme.mono(10, weight: .bold))
-                .tracking(1.2)
+                .tracking(1.4)
                 .foregroundColor(EditorialTheme.inkMuted)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -192,10 +195,10 @@ struct DiscussionChatView: View {
                                 .foregroundColor(EditorialTheme.inkSecondary)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
-                                .background(EditorialTheme.surface)
-                                .clipShape(Capsule())
+                                .background(EditorialTheme.paper)
+                                .cornerRadius(9)
                                 .overlay(
-                                    Capsule()
+                                    RoundedRectangle(cornerRadius: 9)
                                         .stroke(EditorialTheme.hairline, lineWidth: 0.75)
                                 )
                         }
@@ -204,23 +207,18 @@ struct DiscussionChatView: View {
                 }
             }
         }
-        .padding(.top, 6)
     }
 
     private var inputBar: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            TextField("抛出你的业务场景或追问…", text: $inputText, axis: .vertical)
+            TextField("继续追问你的业务场景…", text: $inputText, axis: .vertical)
                 .font(.system(size: 15))
                 .foregroundColor(EditorialTheme.ink)
                 .lineLimit(1...5)
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 15)
                 .padding(.vertical, 10)
                 .background(EditorialTheme.surfaceSubtle)
                 .cornerRadius(20)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                )
                 .disabled(isStreaming)
 
             if isStreaming {
@@ -244,14 +242,14 @@ struct DiscussionChatView: View {
                 } label: {
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.system(size: 32))
-                        .foregroundColor(canSend ? EditorialTheme.ink : EditorialTheme.inkMuted.opacity(0.45))
+                        .foregroundColor(canSend ? EditorialTheme.ink : EditorialTheme.inkMuted.opacity(0.4))
                 }
                 .disabled(!canSend)
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(EditorialTheme.surface)
+        .background(EditorialTheme.paper)
     }
 
     private func initializeConversation() async {
@@ -351,7 +349,8 @@ struct DiscussionChatView: View {
     }
 }
 
-private struct EditorialMessageView: View {
+// MARK: - Borderless Editorial Memo Message (Claude / Perplexity Native iOS Style)
+private struct BorderlessMemoMessage: View {
     let message: ChatMessage
     var isLiveStreaming: Bool = false
     var onCopied: (() -> Void)? = nil
@@ -361,16 +360,23 @@ private struct EditorialMessageView: View {
     var body: some View {
         if message.isUser {
             HStack {
-                Spacer(minLength: 44)
+                Spacer(minLength: 48)
                 Text(message.content)
-                    .font(.system(size: 15))
-                    .foregroundColor(EditorialTheme.paper)
+                    .font(.system(size: 14.5))
+                    .foregroundColor(EditorialTheme.ink)
                     .lineSpacing(4)
                     .textSelection(.enabled)
                     .padding(.horizontal, 15)
                     .padding(.vertical, 11)
-                    .background(EditorialTheme.ink)
-                    .cornerRadius(16)
+                    .background(EditorialTheme.surfaceSubtle)
+                    .clipShape(
+                        UnevenRoundedRectangle(
+                            topLeadingRadius: 18,
+                            bottomLeadingRadius: 18,
+                            bottomTrailingRadius: 18,
+                            topTrailingRadius: 5
+                        )
+                    )
             }
         } else {
             VStack(alignment: .leading, spacing: 10) {
@@ -378,12 +384,19 @@ private struct EditorialMessageView: View {
                     Circle()
                         .fill(EditorialTheme.accent)
                         .frame(width: 6, height: 6)
-                    Text(isLiveStreaming ? "战略顾问 · 思考中" : "战略顾问")
-                        .font(EditorialTheme.mono(10.5, weight: .bold))
-                        .tracking(0.8)
+                    Text(isLiveStreaming ? "STRATEGIC MEMO · 推演中" : "STRATEGIC MEMO")
+                        .font(EditorialTheme.mono(10, weight: .bold))
+                        .tracking(1.4)
                         .foregroundColor(EditorialTheme.accent)
                     Spacer()
-                    if !isLiveStreaming && !message.content.isEmpty {
+                }
+
+                Markdown(message.content)
+                    .markdownTheme(.gitHub)
+                    .textSelection(.enabled)
+
+                if !isLiveStreaming && !message.content.isEmpty {
+                    HStack(spacing: 16) {
                         Button {
                             Haptics.light()
                             UIPasteboard.general.string = message.content
@@ -393,26 +406,17 @@ private struct EditorialMessageView: View {
                                 copied = false
                             }
                         } label: {
-                            Label(copied ? "已复制" : "复制", systemImage: copied ? "checkmark" : "doc.on.doc")
-                                .font(.system(size: 11, weight: .medium))
+                            Label(copied ? "已复制" : "复制全文", systemImage: copied ? "checkmark" : "doc.on.doc")
+                                .font(.system(size: 11.5, weight: .medium))
                                 .foregroundColor(EditorialTheme.inkMuted)
                         }
                         .buttonStyle(.plain)
+                        Spacer()
                     }
+                    .padding(.top, 2)
                 }
-
-                Markdown(message.content)
-                    .markdownTheme(.gitHub)
-                    .textSelection(.enabled)
             }
-            .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(EditorialTheme.surface)
-            .cornerRadius(14)
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.75)
-            )
         }
     }
 }
